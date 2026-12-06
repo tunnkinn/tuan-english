@@ -1822,24 +1822,15 @@
         if (Object.keys(userAnswers).length < currentQuiz.questions.length) {
             if (!confirm(`Bạn mới chọn ${Object.keys(userAnswers).length}/${currentQuiz.questions.length} câu. Vẫn nộp bài ngay?`)) return;
         }
+        const correct = currentQuiz.questions.filter((item, idx) => userAnswers[idx] === item.answer).length;
+        const total = currentQuiz.questions.length;
+        quizScores[currentQuiz.id] = { correct, total, pct: total ? Math.round((correct / total) * 100) : 0, answers: { ...userAnswers } };
+        localStorage.setItem('english_quiz_scores_v1', JSON.stringify(quizScores));
         quizSubmitted = true; recordStudyActivity(); renderQuizRoom();
-        document.getElementById('quiz-stage').scrollIntoView({ behavior: 'smooth' });
+        const resBox = document.getElementById('quiz-result-box');
+        if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     function retryQuiz() { userAnswers = {}; quizSubmitted = false; renderQuizRoom(); }
-
-    function saveQuestionToVault(quizId, qIdx, btn) {
-        const qObj = [...customQuizzes, ...defaultQuizzes].find(q => q.id === quizId);
-        if (!qObj) return;
-        const item = qObj.questions[qIdx];
-        knowledgeCards.unshift({
-            id: 'k_' + Date.now(), track: activeTrack, title: item.q,
-            category: activeTrack === 'toeic' ? 'Ngữ pháp Part 5-6' : 'Tư vấn & Thông số xe',
-            date: new Date().toLocaleDateString('vi-VN'),
-            body: `Đáp án đúng: ${item.options[item.answer]}\n\nGiải thích: ${item.explain || ''}`
-        });
-        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
-        renderVault(); btn.textContent = '✓ Đã lưu'; btn.disabled = true;
-    }
 
     function deleteCustomQuiz(id) {
         if (!confirm('Xóa bộ đề trắc nghiệm này?')) return;
@@ -1851,64 +1842,12 @@
         renderQuizRoom();
     }
 
-    function copyNotebookPrompt(btn) {
-        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp trong sổ tay này, hãy trích xuất và tạo 10 câu hỏi trắc nghiệm (4 đáp án) kèm giải thích ngắn gọn bằng tiếng Việt. Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
-
-{
-  "title": "Tên ngắn gọn của bộ đề",
-  "questions": [
-    {
-      "q": "Nội dung câu hỏi tiếng Anh",
-      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
-      "answer": 0,
-      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
-    }
-  ]
-}`;
-        navigator.clipboard.writeText(promptText);
-        const orig = btn.textContent; btn.textContent = '✓ Đã copy Prompt!';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-    }
-
     function openImportQuizModal() {
         document.getElementById('iq-track').value = activeTrack;
         document.getElementById('iq-json').value = '';
         document.getElementById('import-quiz-modal').classList.add('open');
     }
     function closeImportQuizModal() { document.getElementById('import-quiz-modal').classList.remove('open'); }
-
-    function saveImportedQuiz() {
-        const track = document.getElementById('iq-track').value;
-        let raw = document.getElementById('iq-json').value.trim();
-        if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
-        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        try {
-            const parsed = JSON.parse(raw);
-            if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error();
-            const cleanQuestions = parsed.questions.map(item => ({
-                q: String(item.q || item.question || ''),
-                options: Array.isArray(item.options) ? item.options.map(String) : [],
-                answer: typeof item.answer === 'number' ? item.answer : 0,
-                explain: String(item.explain || item.rationale || '')
-            })).filter(item => item.q && item.options.length >= 2);
-            if (cleanQuestions.length === 0) throw new Error();
-
-            const newQuiz = {
-                id: 'cq_' + Date.now(), track,
-                title: parsed.title || `Đề NotebookLM (${new Date().toLocaleDateString('vi-VN')})`,
-                source: 'NotebookLM JSON', date: new Date().toLocaleDateString('vi-VN'),
-                questions: cleanQuestions
-            };
-            customQuizzes.unshift(newQuiz);
-            localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
-            closeImportQuizModal();
-            if (track !== activeTrack) switchTrack(track);
-            activeQuizId = newQuiz.id; userAnswers = {}; quizSubmitted = false;
-            jumpToQuizRoom(); renderQuizRoom();
-        } catch (err) {
-            alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
-        }
-    }
 
     // Track Switching
     function switchTrack(track) {
@@ -2040,45 +1979,18 @@
         document.getElementById('filter-category').innerHTML =
             `<option value="ALL">Tất cả chủ đề</option>` +
             trackCategories[activeTrack].map(c => `<option value="${c}">${c}</option>`).join('');
+        activeMistakePart = 'ALL';
+        const mSel = document.getElementById('filter-mistake-part');
+        if (mSel) {
+            const parts = mistakePartsByTrack[activeTrack] || [];
+            mSel.innerHTML = `<option value="ALL">Tất cả các Part / Nhóm</option>` +
+                parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        }
     }
     function populateKnowledgeCatOptions() {
         const tr = document.getElementById('k-input-track').value;
         document.getElementById('k-input-cat').innerHTML = trackCategories[tr].map(c => `<option value="${c}">${c}</option>`).join('');
     }
-    function getTrackCards() { return knowledgeCards.filter(c => (c.track || 'toeic') === activeTrack); }
-
-    function renderVault() {
-        const listEl = document.getElementById('knowledge-list');
-        const query = document.getElementById('search-vault').value.toLowerCase();
-        const catFilter = document.getElementById('filter-category').value;
-        const trackCards = getTrackCards();
-        document.getElementById('vault-count').textContent = trackCards.length;
-
-        const filtered = trackCards.filter(card =>
-            (catFilter === 'ALL' || card.category === catFilter) &&
-            (card.title.toLowerCase().includes(query) || card.body.toLowerCase().includes(query))
-        );
-        if (filtered.length === 0) {
-            listEl.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:3rem 1.5rem; color:var(--ink-muted);">Chưa có thẻ kiến thức nào khớp bộ lọc.</div>`;
-            return;
-        }
-        listEl.innerHTML = filtered.map(card => `
-            <article class="k-card">
-                <div class="k-meta">
-                    <span class="badge-soft ${card.track === 'speaking' ? 'speaking' : ''}">${escapeHtml(card.category)}</span>
-                    <div style="display:flex; gap:0.35rem;">
-                        ${shouldHideAudio(card) ? "" : `<button class="btn-ghost" onclick="speakCard('${card.id}')">🔊</button>`}
-                        <button class="btn-ghost" onclick="copyCard('${card.id}', this)">Copy</button>
-                        <button class="btn-ghost" onclick="deleteKnowledgeCard('${card.id}')">✕</button>
-                    </div>
-                </div>
-                <div class="k-title">${escapeHtml(card.title)}</div>
-                <div class="k-body">${escapeHtml(card.body)}</div>
-                <div class="k-foot"><span>${card.track === 'speaking' ? 'Showroom' : 'TOEIC'}</span><span>${card.date}</span></div>
-            </article>
-        `).join('');
-    }
-    function speakCard(id) { const card = knowledgeCards.find(c => c.id === id); if (card && !shouldHideAudio(card)) speakText(extractEnglishForSpeech(card.body)); }
     function copyCard(id, btn) {
         const card = knowledgeCards.find(c => c.id === id); if (!card) return;
         navigator.clipboard.writeText(`${card.title}\n\n${card.body}`);
@@ -2111,14 +2023,6 @@
 
     // Flashcard
     let fcIndex = 0, fcRevealed = false, fcDeck = [];
-    function openFlashcardModal() {
-        fcDeck = getTrackCards();
-        if (fcDeck.length === 0) return alert("Không gian hiện tại chưa có thẻ nào để ôn Flashcard!");
-        fcIndex = 0; fcRevealed = false;
-        document.getElementById('fc-modal-title').textContent = activeTrack === 'toeic' ? '⚡ Flashcard TOEIC' : '⚡ Flashcard Giao tiếp';
-        renderFlashcard();
-        document.getElementById('flashcard-modal').classList.add('open');
-    }
     function closeFlashcardModal() { document.getElementById('flashcard-modal').classList.remove('open'); }
     function renderFlashcard() {
         const card = fcDeck[fcIndex];
@@ -2140,7 +2044,6 @@
     function flipFlashcard() { fcRevealed = !fcRevealed; renderFlashcard(); }
     function nextFlashcard() { fcIndex = (fcIndex + 1) % fcDeck.length; fcRevealed = false; renderFlashcard(); }
     function prevFlashcard() { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcRevealed = false; renderFlashcard(); }
-    function speakCurrentFlashcard() { if (fcDeck[fcIndex] && !shouldHideAudio(fcDeck[fcIndex])) speakText(extractEnglishForSpeech(fcDeck[fcIndex].body)); }
 
     // Mock Tests
     const defaultMocks = [
@@ -2508,17 +2411,6 @@
             .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
     }
 
-    function switchVaultSubTab(sub) {
-        vaultSubTab = sub;
-        document.getElementById('vsub-knowledge-btn').classList.toggle('active', sub === 'knowledge');
-        document.getElementById('vsub-mistakes-btn').classList.toggle('active', sub === 'mistakes');
-        document.getElementById('vault-knowledge-panel').style.display = sub === 'knowledge' ? 'flex' : 'none';
-        document.getElementById('vault-mistakes-panel').style.display = sub === 'mistakes' ? 'flex' : 'none';
-        document.getElementById('vault-add-btn').style.display = sub === 'knowledge' ? 'inline-flex' : 'none';
-        document.getElementById('vault-fc-btn').textContent = sub === 'mistakes' ? '⚡ Ôn Flashcard câu sai' : '⚡ Ôn Flashcard';
-        renderVault();
-    }
-
     function setMistakePartFilter(part) {
         activeMistakePart = part;
         const sel = document.getElementById('filter-mistake-part');
@@ -2539,25 +2431,17 @@
         renderVault();
     }
 
-    const _origPopulateVaultFilter = populateVaultFilter;
-    populateVaultFilter = function() {
-        _origPopulateVaultFilter();
-        activeMistakePart = 'ALL';
-        const mSel = document.getElementById('filter-mistake-part');
-        if (mSel) {
-            const parts = mistakePartsByTrack[activeTrack] || [];
-            mSel.innerHTML = `<option value="ALL">Tất cả các Part / Nhóm</option>` +
-                parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
-        }
-    };
-
-    renderVault = function() {
+    function renderVault() {
         const kCards = getTrackKnowledgeCards();
         const mCards = getTrackMistakeCards();
+        const total = kCards.length + mCards.length;
 
         document.getElementById('vault-k-count').textContent = kCards.length;
         document.getElementById('vault-m-count').textContent = mCards.length;
-        document.getElementById('vault-count').textContent = kCards.length + mCards.length;
+        document.getElementById('vault-count').textContent = total;
+        const fcBadge = document.getElementById('vault-fc-count');
+        if (fcBadge) fcBadge.textContent = total;
+        renderInlineFlashcard();
 
         // 1. Render Knowledge Cards
         const listEl = document.getElementById('knowledge-list');
@@ -2654,9 +2538,9 @@
                 </article>
             `;
         }).join('');
-    };
+    }
 
-    saveQuestionToVault = function(quizId, qIdx, btn) {
+    function saveQuestionToVault(quizId, qIdx, btn) {
         const qObj = [...customQuizzes, ...defaultQuizzes].find(q => q.id === quizId);
         if (!qObj) return;
         const item = qObj.questions[qIdx];
@@ -2686,9 +2570,9 @@
         renderVault();
         btn.textContent = '✓ Đã lưu vào Sổ câu sai';
         btn.disabled = true;
-    };
+    }
 
-    speakCard = function(id) {
+    function speakCard(id) {
         const card = knowledgeCards.find(c => c.id === id);
         if (!card) return;
         if (card.isMistake) {
@@ -2696,9 +2580,9 @@
         } else if (!shouldHideAudio(card)) {
             speakText(extractEnglishForSpeech(card.body));
         }
-    };
+    }
 
-    openFlashcardModal = function() {
+    function openFlashcardModal() {
         fcDeck = vaultSubTab === 'mistakes' ? getTrackMistakeCards() : getTrackKnowledgeCards();
         if (fcDeck.length === 0) return alert(vaultSubTab === 'mistakes' ? "Sổ câu sai đang trống!" : "Không gian hiện tại chưa có thẻ kiến thức nào!");
         fcIndex = 0; fcRevealed = false;
@@ -2707,74 +2591,21 @@
             : (activeTrack === 'toeic' ? '⚡ Flashcard TOEIC' : '⚡ Flashcard Giao tiếp');
         renderFlashcard();
         document.getElementById('flashcard-modal').classList.add('open');
-    };
+    }
 
-    speakCurrentFlashcard = function() {
+    function speakCurrentFlashcard() {
         const c = fcDeck[fcIndex];
         if (!c) return;
         if (c.isMistake) speakText(c.title);
         else if (!shouldHideAudio(c)) speakText(extractEnglishForSpeech(c.body));
-    };
-
-    copyNotebookPrompt = function(btn) {
-        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp trong sổ tay này, hãy trích xuất và tạo 10 câu hỏi trắc nghiệm (4 đáp án) kèm giải thích ngắn gọn bằng tiếng Việt và gắn đúng nhãn "part" (VD: "Part 2", "Part 5", "Part 6", "Part 7" hoặc tên tình huống giao tiếp). Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
-
-{
-  "title": "Tên ngắn gọn của bộ đề",
-  "questions": [
-    {
-      "part": "Part 5",
-      "q": "Nội dung câu hỏi tiếng Anh",
-      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
-      "answer": 0,
-      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
     }
-  ]
-}`;
-        navigator.clipboard.writeText(promptText);
-        const orig = btn.textContent; btn.textContent = '✓ Đã copy Prompt!';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-    };
 
-    const _origSaveImportedQuiz = saveImportedQuiz;
-    saveImportedQuiz = function() {
-        const track = document.getElementById('iq-track').value;
-        let raw = document.getElementById('iq-json').value.trim();
-        if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
-        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        try {
-            const parsed = JSON.parse(raw);
-            if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error();
-            const cleanQuestions = parsed.questions.map(item => ({
-                part: item.part ? String(item.part).trim() : '',
-                q: String(item.q || item.question || ''),
-                options: Array.isArray(item.options) ? item.options.map(String) : [],
-                answer: typeof item.answer === 'number' ? item.answer : 0,
-                explain: String(item.explain || item.rationale || '')
-            })).filter(item => item.q && item.options.length >= 2);
-            if (cleanQuestions.length === 0) throw new Error();
-
-            const newQuiz = {
-                id: 'cq_' + Date.now(), track,
-                title: parsed.title || `Đề NotebookLM (${new Date().toLocaleDateString('vi-VN')})`,
-                source: 'NotebookLM JSON', date: new Date().toLocaleDateString('vi-VN'),
-                questions: cleanQuestions
-            };
-            customQuizzes.unshift(newQuiz);
-            localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
-            closeImportQuizModal();
-            if (track !== activeTrack) switchTrack(track);
-            activeQuizId = newQuiz.id; userAnswers = {}; quizSubmitted = false;
-            jumpToQuizRoom(); renderQuizRoom();
-        } catch (err) {
-            alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
-        }
-    };    // === V19: 3-SECTION VAULT + INLINE FLASHCARD + 20-QUESTION QUIZ FLOW ===
+    // === 3-SECTION VAULT + INLINE FLASHCARD ===
     let inlineFcSource = 'knowledge';
     let inlineFcIndex = 0;
     let inlineFcRevealed = false;
 
-    switchVaultSubTab = function(sub) {
+    function switchVaultSubTab(sub) {
         vaultSubTab = sub;
         document.getElementById('vsub-knowledge-btn').className = 'v3-tab' + (sub === 'knowledge' ? ' active-k' : '');
         document.getElementById('vsub-mistakes-btn').className = 'v3-tab' + (sub === 'mistakes' ? ' active-m' : '');
@@ -2784,7 +2615,7 @@
         document.getElementById('vault-mistakes-panel').style.display = sub === 'mistakes' ? 'flex' : 'none';
         document.getElementById('vault-flashcard-panel').style.display = sub === 'flashcard' ? 'flex' : 'none';
         renderVault();
-    };
+    }
 
     function setInlineFcSource(src) {
         inlineFcSource = src;
@@ -2850,43 +2681,7 @@
         else if (!shouldHideAudio(c)) speakText(extractEnglishForSpeech(c.body));
     }
 
-    const _v18RenderVault = renderVault;
-    renderVault = function() {
-        _v18RenderVault();
-        const totalFc = getTrackKnowledgeCards().length + getTrackMistakeCards().length;
-        const fcBadge = document.getElementById('vault-fc-count');
-        if (fcBadge) fcBadge.textContent = totalFc;
-        renderInlineFlashcard();
-    };
-
-    copyNotebookPrompt = function(btn) {
-        const isSpeaking = activeTrack === 'speaking';
-        const scopeDesc = isSpeaking
-            ? '20 câu hỏi trắc nghiệm tình huống giao tiếp thương mại & chăm sóc khách hàng tại showroom (4 đáp án)'
-            : '20 câu hỏi trắc nghiệm luyện thi TOEIC mới không trùng lặp (4 đáp án, chia đều các dạng ngữ pháp/từ vựng/bẫy)';
-        const partHint = isSpeaking
-            ? '"Chào đón & Small Talk", "Tư vấn & Thông số xe", "Báo giá & Đặt lịch", "Email & Khiếu nại"'
-            : '"Part 2", "Part 5", "Part 6", "Part 7"';
-
-        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp, hãy tạo ${scopeDesc} kèm giải thích ngắn gọn bằng tiếng Việt và gắn đúng nhãn "part" (${partHint}). Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
-
-{
-  "title": "${isSpeaking ? 'Đề Showroom 20 câu - Số ...' : 'Đề TOEIC 20 câu - Số ...'}",
-  "questions": [
-    {
-      "part": "${isSpeaking ? 'Tư vấn & Thông số xe' : 'Part 5'}",
-      "q": "Nội dung câu hỏi tiếng Anh",
-      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
-      "answer": 0,
-      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
-    }
-  ]
-}`;
-        navigator.clipboard.writeText(promptText);
-        const orig = btn.textContent;
-        btn.textContent = '✓ Đã copy Prompt 20 câu!';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-    };    // === V20: ANTI-DUPLICATE PROMPT + JSON DEDUP + BOTTOM RESULT BOX ===
+    // === ANTI-DUPLICATE PROMPT & JSON IMPORT ===
     function normalizeQuestionKey(text) {
         return String(text || '')
             .toLowerCase()
@@ -2903,7 +2698,7 @@
             .filter(Boolean);
     }
 
-    copyNotebookPrompt = function(btn) {
+    function copyNotebookPrompt(btn) {
         const isSpeaking = activeTrack === 'speaking';
         const scopeDesc = isSpeaking
             ? '20 câu hỏi trắc nghiệm tình huống giao tiếp thương mại & chăm sóc khách hàng tại showroom (4 đáp án)'
@@ -2937,9 +2732,9 @@
         const orig = btn.textContent;
         btn.textContent = '✓ Đã copy Prompt (chống trùng)!';
         setTimeout(() => { btn.textContent = orig; }, 1800);
-    };
+    }
 
-    saveImportedQuiz = function() {
+    function saveImportedQuiz() {
         const track = document.getElementById('iq-track').value;
         let raw = document.getElementById('iq-json').value.trim();
         if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
@@ -2996,28 +2791,7 @@
         } catch (err) {
             alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
         }
-    };
-
-    submitQuiz = function() {
-        const currentQuiz = getTrackQuizzes().find(q => q.id === activeQuizId);
-        if (!currentQuiz) return;
-        if (Object.keys(userAnswers).length < currentQuiz.questions.length) {
-            if (!confirm(`Bạn mới chọn ${Object.keys(userAnswers).length}/${currentQuiz.questions.length} câu. Vẫn nộp bài ngay?`)) return;
-        }
-        const correct = currentQuiz.questions.filter((item, idx) => userAnswers[idx] === item.answer).length;
-        const total = currentQuiz.questions.length;
-        quizScores[currentQuiz.id] = { correct, total, pct: total ? Math.round((correct / total) * 100) : 0, answers: { ...userAnswers } };
-        localStorage.setItem('english_quiz_scores_v1', JSON.stringify(quizScores));
-        quizSubmitted = true; recordStudyActivity(); renderQuizRoom();
-        const resBox = document.getElementById('quiz-result-box');
-        if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-
-
-
-
-
-
+    }
 
     // === CLOUD REAL-TIME SYNC (Firebase Realtime Database) ===
     // Dán thông số từ Firebase Console -> Project settings -> Your apps (Web)
