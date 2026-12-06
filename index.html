@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>English Mastery • TOEIC & Showroom</title>
+
+    <!-- PWA Meta -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg?v=15">
+    <link rel="apple-touch-icon" href="icon.svg?v=15">
+    <meta name="theme-color" id="meta-theme-color" content="#eff2ec">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="English 4W">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* SOFT SAGE & CHARCOAL LIGHT THEME */
+            --bg-canvas: #eff2ec;
+            --bg-card: #ffffff;
+            --bg-sub: #f6f8f4;
+            --bg-hover: #f9fbf7;
+            --bg-dark-card: #1d201e;
+            --bg-dark-sub: #2a2e2b;
+            --ink: #1a1d1a;
+            --ink-muted: #656e64;
+            --ink-inv: #ffffff;
+            --border: rgba(26, 36, 26, 0.08);
+            --border-strong: rgba(26, 36, 26, 0.16);
+
+            /* Refined Matcha / Sage Green (No Neon Highlight) */
+            --sage: #5e8a45;
+            --sage-hover: #4f7639;
+            --sage-soft: #e2edd9;
+            --sage-tint: #eef5e8;
+            --sage-ink: #27401a;
+
+            /* Speaking Track Secondary (Muted Forest Teal) */
+            --teal: #34746b;
+            --teal-soft: #dcedea;
+            --teal-ink: #1b433e;
+
+            --success: #2f7d4a;
+            --success-soft: #e3f2e8;
+            --danger: #c94040;
+            --danger-soft: #fbeaea;
+
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 9px;
+            --shadow-card: 0 6px 24px -6px rgba(24, 34, 24, 0.06), 0 1px 3px rgba(24, 34, 24, 0.04);
+            --shadow-float: 0 14px 36px -10px rgba(24, 34, 24, 0.14);
+
+            --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+            --font-sans: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-read: 'Inter', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        [data-theme="dark"] {
+            --bg-canvas: #101311;
+            --bg-card: #181c19;
+            --bg-sub: #1f2420;
+            --bg-hover: #242a25;
+            --bg-dark-card: #0c0e0d;
+            --bg-dark-sub: #1a1e1b;
+            --ink: #eef2ec;
+            --ink-muted: #9aa399;
+            --ink-inv: #111412;
+            --border: rgba(238, 242, 236, 0.08);
+            --border-strong: rgba(238, 242, 236, 0.18);
+
+            --sage: #86b069;
+            --sage-hover: #99c27c;
+            --sage-soft: rgba(134, 176, 105, 0.18);
+            --sage-tint: rgba(134, 176, 105, 0.1);
+            --sage-ink: #cfe6bf;
+
+            --teal: #5ea89d;
+            --teal-soft: rgba(94, 168, 157, 0.18);
+            --teal-ink: #bfe3dd;
+
+            --success: #5cb87a;
+            --success-soft: rgba(92, 184, 122, 0.16);
+            --danger: #e57373;
+            --danger-soft: rgba(229, 115, 115, 0.16);
+            --shadow-card: 0 8px 28px -8px rgba(0, 0, 0, 0.45);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: calc(1.25rem + env(safe-area-inset-top)) 1.15rem calc(4rem + env(safe-area-inset-bottom));
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Buttons */
+        button, a.btn-link {
+            font-family: var(--font-sans);
+            cursor: pointer;
+            border: none;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--bg-dark-card);
+            color: #ffffff;
+            font-size: 13px;
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-md);
+        }
+        [data-theme="dark"] .btn-primary { background: var(--sage); color: #111412; }
+        .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+
+        .btn-sage {
+            background: var(--sage-soft);
+            color: var(--sage-ink);
+            font-size: 13px;
+            padding: 0.62rem 1.15rem;
+            border-radius: var(--radius-md);
+        }
+        .btn-sage:hover { background: var(--sage); color: #ffffff; }
+
+        .btn-soft {
+            background: var(--bg-card);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            font-size: 12.5px;
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-md);
+        }
+        .btn-soft:hover { background: var(--bg-sub); border-color: var(--sage); color: var(--sage); }
+
+        .btn-ghost {
+            background: var(--bg-sub);
+            color: var(--ink-muted);
+            font-size: 12px;
+            padding: 0.42rem 0.75rem;
+            border-radius: var(--radius-sm);
+        }
+        .btn-ghost:hover { background: var(--sage-soft); color: var(--sage-ink); }
+
+        /* Floating Top Header */
+        .topbar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 0.75rem 1rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0.75rem;
+            z-index: 40;
+        }
+
+        .brand { display: flex; align-items: center; gap: 0.7rem; padding-left: 0.25rem; }
+        .brand-mark {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: var(--sage-soft); color: var(--sage-ink);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 800;
+        }
+        .brand-text strong { display: block; font-family: var(--font-display); font-size: 15.5px; line-height: 1.15; }
+        .brand-text small { display: block; font-size: 11px; color: var(--ink-muted); }
+
+        .nav-pills {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--bg-sub);
+            padding: 0.3rem;
+            border-radius: 14px;
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .nav-tab {
+            background: transparent;
+            color: var(--ink-muted);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 0.5rem 0.9rem;
+            border-radius: 11px;
+            white-space: nowrap;
+        }
+        .nav-tab:hover { color: var(--ink); }
+        .nav-tab.active {
+            background: var(--bg-card);
+            color: var(--ink);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .nav-tab.active::before {
+            content: "";
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--sage);
+            display: inline-block;
+        }
+
+        .top-actions { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+        /* Dual Workspace Switcher */
+        .track-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+        @media (max-width: 680px) { .track-switcher { grid-template-columns: 1fr; } }
+
+        .track-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.1rem 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+            box-shadow: var(--shadow-card);
+        }
+        .track-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+        .track-card.active-toeic {
+            background: var(--sage-tint);
+            border-color: var(--sage);
+        }
+        .track-card.active-speaking {
+            background: var(--teal-soft);
+            border-color: var(--teal);
+        }
+
+        .track-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink); display: block; }
+        .track-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 400; display: block; margin-top: 2px; }
+        .track-pill {
+            font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+            padding: 0.35rem 0.75rem; border-radius: 999px;
+            background: var(--bg-sub); color: var(--ink); flex-shrink: 0;
+        }
+        .track-card.active-toeic .track-pill { background: var(--sage); color: #ffffff; }
+        .track-card.active-speaking .track-pill { background: var(--teal); color: #ffffff; }
+
+        /* Bento Dashboard (3 Cards matching Reference Style) */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 1rem;
+        }
+        @media (max-width: 900px) { .bento-grid { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.35rem 1.5rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Signature Dark Progress Card (Inspired by the 76% card in screenshot) */
+        .progress-dark-card {
+            background: var(--bg-dark-card);
+            color: #f4f6f3;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-xl);
+            padding: 1.45rem 1.55rem;
+            box-shadow: var(--shadow-float);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .p-dark-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .p-dark-meta { font-size: 12px; color: #9ea69d; line-height: 1.45; }
+        .p-dark-meta strong { display: block; color: #ffffff; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+        .p-dark-percent { font-family: var(--font-display); font-size: 2.35rem; font-weight: 800; line-height: 1; color: #ffffff; letter-spacing: -0.02em; }
+
+        /* Diagonal Striped Track from Reference */
+        .striped-track {
+            width: 100%;
+            height: 16px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: repeating-linear-gradient(
+                -55deg,
+                rgba(255, 255, 255, 0.08),
+                rgba(255, 255, 255, 0.08) 4px,
+                rgba(255, 255, 255, 0.16) 4px,
+                rgba(255, 255, 255, 0.16) 8px
+            );
+            padding: 3px;
+        }
+
+        .striped-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: #9ac47c;
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .striped-fill.speaking { background: #6ebdb2; }
+
+        .btn-dark-inner {
+            width: 100%;
+            background: var(--bg-dark-sub);
+            color: #ffffff;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-dark-inner:hover { background: #363b38; }
+
+        /* Metrics Card */
+        .card-label {
+            font-size: 12px; font-weight: 700; color: var(--ink-muted);
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem;
+        }
+        .metric-list { display: flex; flex-direction: column; gap: 0.65rem; }
+        .metric-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.55rem 0.85rem; border-radius: var(--radius-md); background: var(--bg-sub);
+        }
+        .metric-name { font-size: 13px; color: var(--ink-muted); }
+        .metric-val { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+
+        /* Soft Matcha Pomodoro Card (Inspired by soft green highlight cards) */
+        .pomo-card {
+            background: var(--sage-soft);
+            color: var(--sage-ink);
+            border: 1px solid rgba(94, 138, 69, 0.22);
+            border-radius: var(--radius-xl);
+            padding: 1.35rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-card);
+        }
+
+        .pomo-presets {
+            display: flex; gap: 0.3rem; background: rgba(255, 255, 255, 0.55);
+            padding: 0.25rem; border-radius: 999px;
+        }
+        [data-theme="dark"] .pomo-presets { background: rgba(0, 0, 0, 0.25); }
+
+        .p-btn {
+            background: transparent; color: var(--sage-ink); font-size: 11px;
+            padding: 0.25rem 0.55rem; border-radius: 999px; font-weight: 700;
+        }
+        .p-btn.active { background: var(--bg-dark-card); color: #ffffff; }
+        [data-theme="dark"] .p-btn.active { background: var(--sage); color: #111412; }
+
+        .pomo-time {
+            font-family: var(--font-display); font-size: 2.85rem; font-weight: 800;
+            text-align: center; letter-spacing: -0.02em; margin: 0.45rem 0;
+            font-variant-numeric: tabular-nums; color: var(--ink);
+        }
+
+        .pomo-actions { display: flex; gap: 0.5rem; }
+        .pomo-actions button { flex: 1; }
+
+        /* Tab Panels */
+        .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+        .tab-panel.active { display: flex; flex-direction: column; gap: 1.15rem; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Roadmap Week Cards */
+        .week-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.35rem 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .week-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 0.85rem; flex-wrap: wrap; margin-bottom: 1rem;
+            padding-bottom: 0.9rem; border-bottom: 1px solid var(--border);
+        }
+
+        .week-tag {
+            display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+            background: var(--sage-soft); color: var(--sage-ink);
+            padding: 0.2rem 0.6rem; border-radius: 999px; margin-bottom: 0.35rem;
+        }
+        .week-tag.speaking { background: var(--teal-soft); color: var(--teal-ink); }
+        .week-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; }
+        .week-goal { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+
+        .task-list { display: flex; flex-direction: column; gap: 0.55rem; }
+        .task-item {
+            display: flex; align-items: flex-start; gap: 0.9rem;
+            padding: 0.9rem 1rem; border-radius: var(--radius-lg);
+            background: var(--bg-sub); border: 1px solid transparent; transition: all 0.16s ease;
+        }
+        .task-item:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+
+        .task-item input[type="checkbox"] {
+            appearance: none; -webkit-appearance: none;
+            width: 21px; height: 21px; min-width: 21px; border-radius: 7px;
+            border: 2px solid var(--border-strong); background: var(--bg-card);
+            margin-top: 2px; cursor: pointer; position: relative; transition: all 0.16s ease;
+        }
+        .task-item input[type="checkbox"]:checked { background: var(--sage); border-color: var(--sage); }
+        .task-item.speaking-task input[type="checkbox"]:checked { background: var(--teal); border-color: var(--teal); }
+        .task-item input[type="checkbox"]:checked::after {
+            content: "✓"; position: absolute; color: #ffffff; font-weight: 800; font-size: 13px; left: 4px; top: -1px;
+        }
+
+        .task-text { flex: 1; cursor: pointer; }
+        .task-title { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+        .task-desc { font-size: 13px; color: var(--ink-muted); margin-top: 2px; }
+        .task-item.completed { opacity: 0.62; }
+        .task-item.completed .task-title { text-decoration: line-through; }
+
+        /* Controls Bar (Search + Filters) */
+        .control-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-card);
+        }
+
+        .search-input, .select-input, .form-control {
+            background: var(--bg-sub);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 0.62rem 0.95rem;
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.16s ease;
+        }
+        .search-input:focus, .select-input:focus, .form-control:focus { border-color: var(--sage); background: var(--bg-card); }
+
+        .pill-group { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .filter-pill {
+            background: var(--bg-sub); color: var(--ink-muted); font-size: 12px;
+            padding: 0.45rem 0.9rem; border-radius: 999px;
+        }
+        .filter-pill:hover { color: var(--ink); }
+        .filter-pill.active { background: var(--bg-dark-card); color: #ffffff; }
+        [data-theme="dark"] .filter-pill.active { background: var(--sage); color: #111412; }
+
+        /* Vault & Reference Grids */
+        .card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        @media (max-width: 780px) { .card-grid-2 { grid-template-columns: 1fr; } }
+
+        .k-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-xl); padding: 1.35rem;
+            box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 0.8rem;
+        }
+        .k-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+        .badge-soft {
+            font-size: 11px; font-weight: 700; padding: 0.22rem 0.65rem; border-radius: 999px;
+            background: var(--sage-soft); color: var(--sage-ink);
+        }
+        .badge-soft.speaking { background: var(--teal-soft); color: var(--teal-ink); }
+        .badge-soft.dark { background: var(--bg-dark-card); color: #ffffff; }
+        .badge-soft.success { background: var(--success-soft); color: var(--success); }
+
+        .k-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ink); }
+        .k-body {
+            font-family: var(--font-read); font-size: 14px; line-height: 1.6;
+            white-space: pre-wrap; background: var(--bg-sub);
+            padding: 0.95rem 1.05rem; border-radius: var(--radius-md); color: var(--ink); flex: 1;
+        }
+        .k-foot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); }
+
+        /* 12 Tenses & Word Forms */
+        .formula-box {
+            font-family: var(--font-mono); font-size: 12.5px; background: var(--bg-sub);
+            border-left: 3px solid var(--sage); padding: 0.7rem 0.9rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            color: var(--ink); line-height: 1.65;
+        }
+        .example-row {
+            display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;
+            background: var(--sage-tint); padding: 0.65rem 0.9rem; border-radius: var(--radius-md); font-size: 13.5px;
+        }
+
+        .wf-table-wrap {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-xl); overflow-x: auto; box-shadow: var(--shadow-card);
+        }
+        .wf-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .wf-table th, .wf-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .wf-table tr:last-child td { border-bottom: none; }
+        .wf-table th { font-size: 12px; color: var(--ink-muted); background: var(--bg-sub); }
+        .wf-suffix { font-family: var(--font-mono); color: var(--sage); font-weight: 700; font-size: 12.5px; }
+
+        /* Mock Test Cards */
+        .mock-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-xl); padding: 1.35rem; box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+            transition: transform 0.18s ease;
+        }
+        .mock-card:hover { transform: translateY(-2px); }
+        .mock-card.visited { border-color: var(--success); }
+        .mock-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .mock-tag { font-size: 11px; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--bg-sub); color: var(--ink-muted); }
+        .mock-actions { display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border); gap: 0.5rem; flex-wrap: wrap; }
+
+        /* Score Log */
+        .score-form { display: grid; grid-template-columns: 1.5fr 120px 120px auto; gap: 0.6rem; margin-bottom: 1rem; }
+        @media (max-width: 720px) { .score-form { grid-template-columns: 1fr 1fr; } .score-form input:first-child, .score-form button { grid-column: 1 / -1; } }
+        .score-row {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+            padding: 0.8rem 1rem; background: var(--bg-sub); border-radius: var(--radius-md); font-size: 13.5px;
+        }
+        .score-total { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--sage); }
+
+        /* TAB 5: SEAMLESS QUIZ ROOM (Smooth Soft Sage Edition) */
+        .quiz-layout { display: grid; grid-template-columns: 270px 1fr; gap: 1.15rem; align-items: start; }
+        @media (max-width: 860px) { .quiz-layout { grid-template-columns: 1fr; } }
+
+        .quiz-sidebar {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-xl); padding: 1.15rem; box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; gap: 0.55rem;
+        }
+        .quiz-select-btn {
+            width: 100%; text-align: left; justify-content: space-between; padding: 0.78rem 0.95rem;
+            background: var(--bg-sub); color: var(--ink); border-radius: var(--radius-md);
+            font-family: var(--font-read); font-size: 13.5px; font-weight: 600; line-height: 1.4;
+        }
+        .quiz-select-btn:hover { background: var(--sage-tint); }
+        .quiz-select-btn.active { background: var(--bg-dark-card); color: #ffffff; }
+        [data-theme="dark"] .quiz-select-btn.active { background: var(--sage); color: #111412; }
+
+        .quiz-stage { display: flex; flex-direction: column; gap: 1.15rem; }
+
+        .quiz-result-box {
+            padding: 1.25rem 1.45rem; border-radius: var(--radius-xl);
+            background: var(--bg-dark-card); color: #ffffff;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.85rem;
+            box-shadow: var(--shadow-float);
+        }
+
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .q-card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.75rem 1.4rem; background: var(--bg-sub); border-bottom: 1px solid var(--border);
+        }
+
+        .q-num-badge { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--sage); }
+
+        .q-stem {
+            padding: 1.35rem 1.45rem 1.25rem;
+            font-family: var(--font-read);
+            font-size: 16.5px;
+            font-weight: 600;
+            line-height: 1.68;
+            color: var(--ink);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .opt-list { display: flex; flex-direction: column; }
+
+        .opt-row {
+            width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 0.85rem;
+            padding: 0.95rem 1.4rem; background: transparent; color: var(--ink);
+            border-bottom: 1px solid var(--border); border-left: 4px solid transparent;
+            text-align: left; font-family: var(--font-read); font-size: 15px; line-height: 1.58;
+            cursor: pointer; transition: all 0.15s ease;
+        }
+        .opt-row.locked { cursor: default; }
+        .opt-row:last-child { border-bottom: none; }
+        .opt-row:not(.locked):hover { background: var(--bg-sub); }
+
+        .opt-main { display: flex; align-items: flex-start; gap: 0.9rem; flex: 1; }
+        .opt-letter {
+            font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+            width: 28px; height: 28px; min-width: 28px; border-radius: 8px;
+            background: var(--bg-sub); color: var(--ink-muted); border: 1px solid var(--border-strong);
+            display: inline-flex; align-items: center; justify-content: center; margin-top: 1px;
+        }
+
+        .opt-speak-btn {
+            background: transparent; color: var(--ink-muted); padding: 0.25rem 0.5rem;
+            font-size: 13px; border-radius: 8px; flex-shrink: 0;
+        }
+        .opt-speak-btn:hover { background: var(--sage-soft); color: var(--sage-ink); }
+
+        .opt-row.selected { background: var(--sage-tint); border-left-color: var(--sage); font-weight: 600; }
+        .opt-row.selected .opt-letter { background: var(--sage); border-color: var(--sage); color: #ffffff; }
+
+        .opt-row.opt-correct { background: var(--success-soft) !important; border-left-color: var(--success) !important; font-weight: 600; }
+        .opt-row.opt-correct .opt-letter { background: var(--success) !important; border-color: var(--success) !important; color: #ffffff !important; }
+
+        .opt-row.opt-wrong { background: var(--danger-soft) !important; border-left-color: var(--danger) !important; font-weight: 600; }
+        .opt-row.opt-wrong .opt-letter { background: var(--danger) !important; border-color: var(--danger) !important; color: #ffffff !important; }
+
+        .q-explain {
+            padding: 1rem 1.4rem; background: var(--bg-sub); border-top: 1px solid var(--border);
+            font-family: var(--font-read); font-size: 14.5px; line-height: 1.6;
+            display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+        }
+
+        /* Notes */
+        .notes-box {
+            width: 100%; min-height: 110px; background: var(--bg-sub);
+            border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+            padding: 1rem; font-family: var(--font-sans); font-size: 14px; color: var(--ink);
+            resize: vertical; outline: none;
+        }
+        .notes-box:focus { border-color: var(--sage); background: var(--bg-card); }
+
+        /* Modals */
+        .modal-backdrop {
+            display: none; position: fixed; inset: 0; background: rgba(16, 20, 17, 0.6);
+            backdrop-filter: blur(6px); z-index: 100; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal {
+            background: var(--bg-card); border: 1px solid var(--border-strong);
+            border-radius: var(--radius-xl); max-width: 580px; width: 100%; padding: 1.6rem;
+            color: var(--ink); max-height: 92vh; overflow-y: auto; box-shadow: var(--shadow-float);
+        }
+        .modal h3 {
+            font-family: var(--font-display); font-size: 18px; margin-bottom: 1rem;
+            padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .form-group { margin-bottom: 0.95rem; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 0.35rem; color: var(--ink-muted); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1.25rem; }
+
+        .fc-box {
+            min-height: 220px; background: var(--sage-tint); border: 1.5px solid var(--sage);
+            border-radius: var(--radius-lg); padding: 1.5rem;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; cursor: pointer; margin-bottom: 1rem;
+        }
+        .fc-box.revealed { align-items: flex-start; text-align: left; justify-content: flex-start; background: var(--bg-sub); border-color: var(--border-strong); }
+        .fc-hint { font-size: 11.5px; font-weight: 700; color: var(--sage); text-transform: uppercase; margin-bottom: 0.7rem; }
+        .fc-front { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+        .fc-back { font-family: var(--font-read); font-size: 14.5px; white-space: pre-wrap; width: 100%; line-height: 1.65; }
+        :root { color-scheme: light; }
+        [data-theme="dark"] { color-scheme: dark; }
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--border-strong) transparent;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--sage); }
+        .nav-pills::-webkit-scrollbar { height: 4px; }
+        .nav-pills::-webkit-scrollbar-track { background: transparent; }
+        .vault-subtabs {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.75rem; flex-wrap: wrap;
+        }
+        .mistake-stats {
+            display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-radius: var(--radius-xl); padding: 0.85rem 1.15rem;
+            box-shadow: var(--shadow-card);
+        }
+        .mistake-stat-pill {
+            background: var(--danger-soft); color: var(--danger);
+            border: 1px solid transparent; border-radius: 999px;
+            padding: 0.32rem 0.78rem; font-size: 12px; font-weight: 700;
+        }
+        .mistake-stat-pill:hover, .mistake-stat-pill.active {
+            background: var(--danger); color: #ffffff;
+        }
+        .m-card {
+            background: var(--bg-card); border: 1px solid var(--border);
+            border-left: 4px solid var(--danger);
+            border-radius: var(--radius-xl); padding: 1.3rem 1.4rem;
+            box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; gap: 0.75rem;
+        }
+        .m-part-select {
+            background: var(--danger-soft); color: var(--danger);
+            border: 1px solid transparent; border-radius: 999px;
+            padding: 0.2rem 0.6rem; font-size: 11.5px; font-weight: 700;
+            font-family: var(--font-sans); cursor: pointer; outline: none;
+        }
+        .m-answer-box {
+            display: flex; flex-direction: column; gap: 0.45rem;
+            background: var(--bg-sub); padding: 0.85rem 1rem;
+            border-radius: var(--radius-md); font-family: var(--font-read); font-size: 14px;
+        }
+        .m-wrong-line { color: var(--danger); font-weight: 600; }
+        .m-correct-line { color: var(--success); font-weight: 600; }
+        .m-explain-line { color: var(--ink-muted); font-size: 13.5px; padding-top: 0.35rem; border-top: 1px solid var(--border); }
+        .vault-3nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+        }
+        @media (max-width: 720px) { .vault-3nav { grid-template-columns: 1fr; } }
+
+        .v3-tab {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            text-align: left;
+            box-shadow: var(--shadow-card);
+            color: var(--ink);
+        }
+        .v3-tab:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+        .v3-tab-left { display: flex; align-items: center; gap: 0.75rem; }
+        .v3-icon {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: var(--bg-sub);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .v3-title { display: block; font-family: var(--font-display); font-size: 14.5px; font-weight: 700; }
+        .v3-sub { display: block; font-size: 11.5px; color: var(--ink-muted); font-weight: 400; margin-top: 1px; }
+        .v3-badge {
+            font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+            padding: 0.28rem 0.65rem; border-radius: 999px;
+            background: var(--bg-sub); color: var(--ink); flex-shrink: 0;
+        }
+
+        .v3-tab.active-k { background: var(--sage-tint); border-color: var(--sage); }
+        .v3-tab.active-k .v3-badge { background: var(--sage); color: #ffffff; }
+        .v3-tab.active-m { background: var(--danger-soft); border-color: var(--danger); }
+        .v3-tab.active-m .v3-badge { background: var(--danger); color: #ffffff; }
+        .v3-tab.active-f { background: var(--teal-soft); border-color: var(--teal); }
+        .v3-tab.active-f .v3-badge { background: var(--teal); color: #ffffff; }
+
+        .inline-fc-stage {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .inline-fc-card {
+            min-height: 250px;
+            background: var(--sage-tint);
+            border: 1.5px solid var(--sage);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .inline-fc-card.revealed {
+            align-items: flex-start;
+            text-align: left;
+            justify-content: flex-start;
+            background: var(--bg-sub);
+            border-color: var(--border-strong);
+        }
+    </style>
+
+
+
+</head>
+<body>
+
+<div class="container">
+    <!-- Floating Header -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" style="padding:0;overflow:hidden;background:transparent;"><img src="icon.svg?v=15" alt="English Mastery" style="width:100%;height:100%;display:block;"></div>
+            <div class="brand-text">
+                <strong>English Mastery</strong>
+                <small>TOEIC &amp; Showroom Studio</small>
+            </div>
+        </div>
+
+        <nav class="nav-pills" aria-label="Điều hướng chính">
+            <button class="nav-tab active" onclick="switchTab('roadmap', this)">Lộ trình</button>
+            <button class="nav-tab" onclick="switchTab('vault', this)">Kho (<span id="vault-count">0</span>)</button>
+            <button class="nav-tab" onclick="switchTab('reference', this)">12 Thì</button>
+            <button class="nav-tab" onclick="switchTab('mocktests', this)">Link Thi Thử</button>
+            <button class="nav-tab" onclick="switchTab('quizroom', this)">Phòng Luyện Tập</button>
+        </nav>
+
+        <div class="top-actions">
+            <button class="btn-soft" id="sync-btn" onclick="openSyncModal()">☁️ Đồng bộ</button>
+            <button class="btn-soft" onclick="openVoiceModal()">🎙️ Giọng</button>
+            <button class="btn-soft" id="theme-toggle-btn" onclick="toggleTheme()">☾ Tối</button>
+            <button class="btn-soft" id="install-pwa-btn" style="display:none;" onclick="installPWA()">📲 Cài App</button>
+            <button class="btn-primary" onclick="openImportQuizModal()">📥 Nạp Đề</button>
+        </div>
+    </header>
+
+    <!-- Dual Track Switcher -->
+    <section class="track-switcher" aria-label="Chọn không gian học tập">
+        <button class="track-card active-toeic" id="btn-track-toeic" onclick="switchTrack('toeic')">
+            <div>
+                <span class="track-title">🎯 Luyện thi TOEIC</span>
+                <span class="track-sub">Nghe - Đọc Part 1 đến Part 7 • Ngữ pháp &amp; Giải đề</span>
+            </div>
+            <span class="track-pill" id="badge-track-toeic">0%</span>
+        </button>
+
+        <button class="track-card" id="btn-track-speaking" onclick="switchTrack('speaking')">
+            <div>
+                <span class="track-title">🚘 Giao tiếp Showroom &amp; Đời sống</span>
+                <span class="track-sub">Tiếp đón khách • Tư vấn xe • Đặt lịch &amp; Hội thoại</span>
+            </div>
+            <span class="track-pill" id="badge-track-speaking">0%</span>
+        </button>
+    </section>
+
+    <!-- Bento Dashboard -->
+    <section class="bento-grid">
+        <!-- Signature Dark Progress Card -->
+        <div class="progress-dark-card">
+            <div class="p-dark-top">
+                <div class="p-dark-meta">
+                    <strong id="dash-track-label">Tiến độ Luyện thi TOEIC</strong>
+                    <span id="status-text">Sẵn sàng bắt đầu</span>
+                </div>
+                <div class="p-dark-percent" id="progress-percent">0%</div>
+            </div>
+
+            <div>
+                <div class="striped-track">
+                    <div class="striped-fill" id="progress-fill"></div>
+                </div>
+                <p style="font-size:12.5px; color:#a4ada3; margin-top:0.65rem;" id="dash-track-desc">
+                    Tập trung giải đề, bắt từ khóa Nghe Part 1–4 và công thức ngữ pháp Part 5–6.
+                </p>
+            </div>
+
+            <button class="btn-dark-inner" onclick="jumpToQuizRoom()">Vào Phòng Luyện Tập →</button>
+        </div>
+
+        <!-- Telemetry & Backup Card -->
+        <div class="card">
+            <div>
+                <div class="card-label">
+                    <span>Chỉ số kỷ luật</span>
+                    <span class="badge-soft">V20 Sage</span>
+                </div>
+                <div class="metric-list">
+                    <div class="metric-item">
+                        <span class="metric-name">Chuỗi ngày học</span>
+                        <span class="metric-val" id="stat-streak" style="color:var(--sage);">0 ngày</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-name">Nhiệm vụ / Pomodoro</span>
+                        <span class="metric-val"><span id="progress-count">0/12</span> • <span id="stat-pomo">0</span>🍅</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-name">Điểm TOEIC cao nhất</span>
+                        <span class="metric-val" id="stat-best-score">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:0.5rem; margin-top:1rem;">
+                <button class="btn-soft" style="flex:1;" onclick="exportBackup()">↓ Sao lưu</button>
+                <button class="btn-soft" style="flex:1;" onclick="document.getElementById('import-file').click()">↑ Khôi phục</button>
+                <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)">
+            </div>
+        </div>
+
+        <!-- Soft Sage Pomodoro Card -->
+        <div class="pomo-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span style="font-size:12.5px; font-weight:700;" id="timer-label">Tập trung</span>
+                <div class="pomo-presets">
+                    <button class="p-btn active" onclick="setPreset(25, this)">25p</button>
+                    <button class="p-btn" onclick="setPreset(15, this)">15p</button>
+                    <button class="p-btn" onclick="setPreset(5, this)">5p</button>
+                </div>
+            </div>
+
+            <div class="pomo-time" id="timer-display">25:00</div>
+
+            <div class="pomo-actions">
+                <button class="btn-primary" id="start-btn" onclick="toggleTimer()">▶ Bắt đầu</button>
+                <button class="btn-soft" onclick="resetTimer()">Đặt lại</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAB 1: ROADMAP -->
+    <main id="tab-roadmap" class="tab-panel active">
+        <div id="weeks-container" style="display:flex; flex-direction:column; gap:1rem;"></div>
+
+        <section class="card">
+            <div class="card-label">
+                <span id="notes-track-label">Ghi chú 3 dòng mỗi tối — Luyện thi TOEIC</span>
+                <span id="save-indicator" style="color:var(--sage);">Đã tự động lưu</span>
+            </div>
+            <textarea id="quick-notes" class="notes-box" placeholder="• 3 từ vựng hoặc cấu trúc mới gặp hôm nay...&#10;• 1 mẹo làm bài / mẫu câu tâm đắc...&#10;• 1 lỗi sai cần tránh lặp lại..."></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+                <button class="btn-ghost" onclick="resetCurrentTrackProgress()">Đặt lại tiến độ không gian này</button>
+            </div>
+        </section>
+    </main>
+
+            <!-- TAB 2: KNOWLEDGE VAULT (V19 VISUAL 3-SECTION HUB) -->
+    <main id="tab-vault" class="tab-panel">
+        <div class="vault-3nav">
+            <button class="v3-tab active-k" id="vsub-knowledge-btn" onclick="switchVaultSubTab('knowledge')">
+                <div class="v3-tab-left">
+                    <span class="v3-icon">📚</span>
+                    <div>
+                        <span class="v3-title">Kiến thức</span>
+                        <span class="v3-sub">Cẩm nang &amp; ghi chú</span>
+                    </div>
+                </div>
+                <span class="v3-badge" id="vault-k-count">0</span>
+            </button>
+
+            <button class="v3-tab" id="vsub-mistakes-btn" onclick="switchVaultSubTab('mistakes')">
+                <div class="v3-tab-left">
+                    <span class="v3-icon">❌</span>
+                    <div>
+                        <span class="v3-title">Câu trả lời sai</span>
+                        <span class="v3-sub">Theo thời gian &amp; Part</span>
+                    </div>
+                </div>
+                <span class="v3-badge" id="vault-m-count">0</span>
+            </button>
+
+            <button class="v3-tab" id="vsub-flashcard-btn" onclick="switchVaultSubTab('flashcard')">
+                <div class="v3-tab-left">
+                    <span class="v3-icon">⚡</span>
+                    <div>
+                        <span class="v3-title">Flashcard</span>
+                        <span class="v3-sub">Lật thẻ ôn phản xạ</span>
+                    </div>
+                </div>
+                <span class="v3-badge" id="vault-fc-count">0</span>
+            </button>
+        </div>
+
+        <!-- Panel 1: Kiến thức -->
+        <div id="vault-knowledge-panel" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="control-bar">
+                <input type="text" id="search-vault" class="search-input" style="flex:1; min-width:210px;" placeholder="🔍 Tìm kiếm thẻ kiến thức..." oninput="renderVault()">
+                <select id="filter-category" class="select-input" onchange="renderVault()"></select>
+                <button class="btn-primary" onclick="openKnowledgeModal()">+ Thêm thẻ</button>
+            </div>
+            <div id="knowledge-list" class="card-grid-2"></div>
+        </div>
+
+        <!-- Panel 2: Câu trả lời sai -->
+        <div id="vault-mistakes-panel" style="display:none; flex-direction:column; gap:1rem;">
+            <div id="mistake-stats-bar" class="mistake-stats"></div>
+            <div class="control-bar">
+                <input type="text" id="search-mistakes" class="search-input" style="flex:1; min-width:210px;" placeholder="🔍 Tìm câu hỏi sai, từ khóa, tên đề..." oninput="renderVault()">
+                <select id="filter-mistake-part" class="select-input" onchange="onMistakePartDropdownChange()"></select>
+            </div>
+            <div id="mistakes-list" style="display:flex; flex-direction:column; gap:0.9rem;"></div>
+        </div>
+
+        <!-- Panel 3: Flashcard trực quan ngay trong Kho -->
+        <div id="vault-flashcard-panel" style="display:none; flex-direction:column; gap:1rem;">
+            <div class="control-bar">
+                <div class="pill-group">
+                    <button class="filter-pill active" id="ifc-src-k" onclick="setInlineFcSource('knowledge')">📚 Bộ Kiến thức</button>
+                    <button class="filter-pill" id="ifc-src-m" onclick="setInlineFcSource('mistakes')">❌ Bộ Câu sai</button>
+                </div>
+                <span id="ifc-counter" style="font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--ink-muted);">0 / 0</span>
+            </div>
+            <div class="inline-fc-stage" id="inline-fc-stage"></div>
+        </div>
+    </main>
+
+
+
+    <!-- TAB 3: 12 TENSES & WORD FORMS -->
+    <main id="tab-reference" class="tab-panel">
+        <div class="control-bar">
+            <div class="pill-group">
+                <button class="filter-pill active" id="sub-tenses-btn" onclick="switchRefView('tenses', this)">Bảng 12 thì tiếng Anh</button>
+                <button class="filter-pill" id="sub-wf-btn" onclick="switchRefView('wordforms', this)">Mẹo đuôi từ loại Part 5</button>
+            </div>
+            <div class="pill-group" id="tense-filters">
+                <button class="filter-pill active" onclick="filterTenses('ALL', this)">Tất cả (12)</button>
+                <button class="filter-pill" onclick="filterTenses('TOEIC', this)">★ Trọng tâm TOEIC</button>
+                <button class="filter-pill" onclick="filterTenses('PRESENT', this)">Hiện tại</button>
+                <button class="filter-pill" onclick="filterTenses('PAST', this)">Quá khứ</button>
+                <button class="filter-pill" onclick="filterTenses('FUTURE', this)">Tương lai</button>
+            </div>
+        </div>
+
+        <div id="ref-tenses-view" class="card-grid-2"></div>
+
+        <div id="ref-wf-view" class="wf-table-wrap" style="display:none;">
+            <table class="wf-table">
+                <thead>
+                    <tr>
+                        <th>Từ loại</th>
+                        <th>Đuôi nhận diện nhanh</th>
+                        <th>Vị trí thường gặp trong TOEIC Part 5</th>
+                        <th>Ví dụ thực tế</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Danh từ (Noun)</strong></td>
+                        <td class="wf-suffix">-tion, -sion, -ment, -ness, -ity, -ance, -ence, -er/-or</td>
+                        <td>Sau mạo từ (a/an/the), sau tính từ sở hữu (my/your/our), sau tính từ, làm chủ ngữ hoặc tân ngữ.</td>
+                        <td><em>confirmation, delivery, maintenance, consultant</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tính từ (Adjective)</strong></td>
+                        <td class="wf-suffix">-ful, -less, -ous, -ive, -al, -able, -ible, -ic, -ing/-ed</td>
+                        <td>Đứng trước danh từ (Adj + N), đứng sau động từ to-be (is/are/was) hoặc động từ nối (become, seem, look).</td>
+                        <td><em>comfortable, reliable, competitive, luxury</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trạng từ (Adverb)</strong></td>
+                        <td class="wf-suffix">Tính từ + -ly (trừ friendly, timely, costly là tính từ)</td>
+                        <td>Đứng đầu câu trước dấu phẩy, đứng trước tính từ (Adv + Adj), hoặc bổ nghĩa cho động từ thường.</td>
+                        <td><em>significantly, immediately, smoothly, professionally</em></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Động từ (Verb)</strong></td>
+                        <td class="wf-suffix">-ize, -ise, -ate, -fy, -en</td>
+                        <td>Đứng ngay sau chủ ngữ, sau động từ khuyết thiếu (will, can, should, must + V nguyên mẫu).</td>
+                        <td><em>finalize, schedule, customize, verify</em></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- TAB 4: MOCK TESTS HUB -->
+    <main id="tab-mocktests" class="tab-panel">
+        <div class="control-bar">
+            <div class="pill-group" id="mock-filters">
+                <button class="filter-pill active" onclick="filterMocks('ALL', this)">Tất cả nguồn</button>
+                <button class="filter-pill" onclick="filterMocks('VN', this)">★ Việt Nam / Tiếng Việt</button>
+                <button class="filter-pill" onclick="filterMocks('INTL', this)">Quốc tế</button>
+                <button class="filter-pill" onclick="filterMocks('OFFICIAL', this)">Chính thống ETS</button>
+            </div>
+            <button class="btn-primary" onclick="openMockModal()">+ Thêm link đề</button>
+        </div>
+
+        <div id="mock-list" class="card-grid-2"></div>
+
+        <section class="card">
+            <div class="card-label">
+                <span>Nhật ký điểm thi thử TOEIC (Thang 990)</span>
+                <span>Theo dõi tăng điểm</span>
+            </div>
+            <div class="score-form">
+                <input type="text" id="score-name" class="form-control" placeholder="Tên đề (VD: Parroto TOEIC 2026 - Test 1)">
+                <input type="number" id="score-listen" class="form-control" min="5" max="495" placeholder="Nghe (/495)">
+                <input type="number" id="score-read" class="form-control" min="5" max="495" placeholder="Đọc (/495)">
+                <button class="btn-primary" onclick="addScoreLog()">+ Ghi điểm</button>
+            </div>
+            <div id="score-list" style="display:flex; flex-direction:column; gap:0.5rem;"></div>
+        </section>
+    </main>
+
+    <!-- TAB 5: INTERACTIVE QUIZ ROOM -->
+    <main id="tab-quizroom" class="tab-panel">
+        <div class="control-bar">
+            <div>
+                <strong style="font-family:var(--font-display); font-size:15.5px;" id="quiz-room-heading">🎯 Phòng Luyện Tập — Luyện thi TOEIC</strong>
+                <div style="font-size:12.5px; color:var(--ink-muted);">Chọn hết đáp án rồi bấm Nộp bài ở cuối trang để chấm điểm và xem giải thích.</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button class="btn-soft" onclick="copyNotebookPrompt(this)">📋 Copy Prompt NotebookLM</button>
+                <button class="btn-primary" onclick="openImportQuizModal()">📥 Nạp đề JSON</button>
+            </div>
+        </div>
+
+        <div class="quiz-layout">
+            <aside class="quiz-sidebar">
+                <div class="card-label" style="margin-bottom:0.25rem;"><span>Bộ đề đã lưu</span></div>
+                <div id="quiz-list-sidebar" style="display:flex; flex-direction:column; gap:0.45rem;"></div>
+            </aside>
+            <section class="quiz-stage" id="quiz-stage"></section>
+        </div>
+    </main>
+</div>
+
+<!-- Modal: Voice Settings -->
+<div class="modal-backdrop" id="voice-modal">
+    <div class="modal">
+        <h3><span>🎙️ Cài đặt giọng đọc</span></h3>
+        <div style="background:var(--sage-tint); border-radius:var(--radius-md); padding:0.85rem 1rem; font-size:13px; margin-bottom:1rem; line-height:1.55;">
+            <strong>Mẹo giọng đọc tự nhiên:</strong> Chọn các giọng có dấu ★ (như <em>Zoe, Ava, Samantha Enhanced</em> hoặc <em>Natural</em>). Bộ đọc sẽ tự động <strong>ngắt nhịp im lặng</strong> khi gặp dấu <code>___</code> trong câu điền khuyết.
+        </div>
+        <div class="form-group">
+            <label>Chọn giọng đọc tiếng Anh</label>
+            <select id="v-select-voice" class="form-control"></select>
+        </div>
+        <div class="form-group">
+            <label>Tốc độ đọc</label>
+            <select id="v-select-rate" class="form-control">
+                <option value="0.78">0.78x — Chậm rõ (Nghe chép chính tả)</option>
+                <option value="0.92">0.92x — Tự nhiên, dễ nghe (Khuyên dùng)</option>
+                <option value="1.0">1.00x — Tốc độ giao tiếp chuẩn</option>
+                <option value="1.12">1.12x — Nhanh (Luyện thi TOEIC)</option>
+            </select>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+            <button class="btn-sage" onclick="testSelectedVoice()">🔊 Nghe thử</button>
+            <div style="display:flex; gap:0.5rem;">
+                <button class="btn-soft" onclick="closeVoiceModal()">Hủy</button>
+                <button class="btn-primary" onclick="saveVoiceSettings()">Lưu cài đặt</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Import Quiz JSON -->
+<div class="modal-backdrop" id="import-quiz-modal">
+    <div class="modal">
+        <h3><span>📥 Nạp bộ đề từ NotebookLM / Gemini</span></h3>
+        <div style="background:var(--sage-tint); border-radius:var(--radius-md); padding:0.85rem 1rem; font-size:13px; margin-bottom:1rem;">
+            <strong>Quy trình 3 bước (10 giây):</strong><br>
+            1. Bấm <strong>📋 Copy Prompt chuẩn</strong> và dán vào sổ tay NotebookLM.<br>
+            2. Copy toàn bộ mã JSON mà NotebookLM trả về.<br>
+            3. Dán vào ô bên dưới và bấm <strong>Tạo bài trắc nghiệm</strong>.
+            <div style="margin-top:0.6rem;">
+                <button class="btn-sage" onclick="copyNotebookPrompt(this)">📋 Copy Prompt chuẩn cho NotebookLM</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Lưu vào không gian</label>
+            <select id="iq-track" class="form-control">
+                <option value="toeic">🎯 Luyện thi TOEIC</option>
+                <option value="speaking">🚘 Giao tiếp Showroom &amp; Đời sống</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Dán mã JSON vào đây</label>
+            <textarea id="iq-json" class="form-control" rows="7" style="font-family:var(--font-mono); font-size:12px;" placeholder='{"title": "Đề Part 5", "questions": [...]}'></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-soft" onclick="closeImportQuizModal()">Hủy</button>
+            <button class="btn-primary" onclick="saveImportedQuiz()">Tạo bài trắc nghiệm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Flashcard -->
+<div class="modal-backdrop" id="flashcard-modal">
+    <div class="modal">
+        <h3>
+            <span id="fc-modal-title">⚡ Ôn tập Flashcard</span>
+            <span id="fc-counter" style="font-family:var(--font-mono); font-size:12.5px; color:var(--ink-muted);">1 / 1</span>
+        </h3>
+        <div class="fc-box" id="fc-box" onclick="flipFlashcard()">
+            <div class="fc-hint" id="fc-hint">Bấm vào thẻ để lật</div>
+            <div class="fc-front" id="fc-front"></div>
+            <div class="fc-back" id="fc-back" style="display:none;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div style="display:flex; gap:0.45rem;">
+                <button class="btn-soft" onclick="prevFlashcard()">← Trước</button>
+                <button class="btn-soft" onclick="nextFlashcard()">Sau →</button>
+                <button class="btn-sage" id="fc-speak-btn" onclick="speakCurrentFlashcard()">🔊 Nghe</button>
+            </div>
+            <button class="btn-primary" onclick="closeFlashcardModal()">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Knowledge -->
+<div class="modal-backdrop" id="knowledge-modal">
+    <div class="modal">
+        <h3>Thêm thẻ kiến thức mới</h3>
+        <div class="form-group">
+            <label>Lưu vào không gian</label>
+            <select id="k-input-track" class="form-control" onchange="populateKnowledgeCatOptions()">
+                <option value="toeic">🎯 Luyện thi TOEIC</option>
+                <option value="speaking">🚘 Giao tiếp Showroom &amp; Đời sống</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Tiêu đề thẻ (Mặt trước Flashcard)</label>
+            <input type="text" id="k-input-title" class="form-control" placeholder="Nhập tiêu đề ngắn gọn...">
+        </div>
+        <div class="form-group">
+            <label>Phân loại</label>
+            <select id="k-input-cat" class="form-control"></select>
+        </div>
+        <div class="form-group">
+            <label>Nội dung chi tiết (Mặt sau Flashcard)</label>
+            <textarea id="k-input-body" class="form-control" rows="6" placeholder="Dán nội dung từ NotebookLM hoặc ghi chú cá nhân..."></textarea>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-soft" onclick="closeKnowledgeModal()">Hủy</button>
+            <button class="btn-primary" onclick="saveKnowledgeCard()">Lưu vào kho</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Custom Task -->
+<div class="modal-backdrop" id="task-modal">
+    <div class="modal">
+        <h3>Thêm nhiệm vụ mới</h3>
+        <input type="hidden" id="t-input-week">
+        <div class="form-group">
+            <label>Tên nhiệm vụ</label>
+            <input type="text" id="t-input-title" class="form-control" placeholder="Nhập tên nhiệm vụ thực hành...">
+        </div>
+        <div class="form-group">
+            <label>Cách thực hành</label>
+            <input type="text" id="t-input-desc" class="form-control" placeholder="Mô tả ngắn gọn cách làm...">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-soft" onclick="closeTaskModal()">Hủy</button>
+            <button class="btn-primary" onclick="saveCustomTask()">Thêm ngay</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Add Custom Mock Link -->
+<div class="modal-backdrop" id="mock-modal">
+    <div class="modal">
+        <h3>Thêm nguồn đề thi thử TOEIC</h3>
+        <div class="form-group">
+            <label>Tên website / Bộ đề</label>
+            <input type="text" id="m-input-title" class="form-control" placeholder="VD: Bộ đề ETS 2026 Test 1">
+        </div>
+        <div class="form-group">
+            <label>Đường dẫn URL (https://...)</label>
+            <input type="url" id="m-input-url" class="form-control" placeholder="https://...">
+        </div>
+        <div class="form-group">
+            <label>Phân loại</label>
+            <select id="m-input-region" class="form-control">
+                <option value="VN">Trong nước / Tiếng Việt</option>
+                <option value="INTL">Quốc tế</option>
+                <option value="OFFICIAL">Chính thống ETS</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Mô tả ngắn</label>
+            <input type="text" id="m-input-desc" class="form-control" placeholder="VD: Full Test 200 câu kèm giải thích chi tiết">
+        </div>
+        <div class="modal-actions">
+            <button class="btn-soft" onclick="closeMockModal()">Hủy</button>
+            <button class="btn-primary" onclick="saveCustomMock()">Lưu nguồn</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Cloud Sync -->
+<div class="modal-backdrop" id="sync-modal">
+    <div class="modal">
+        <h3><span>☁️ Đồng bộ Mac ↔ iPad (Real-time)</span></h3>
+        <div id="sync-status-msg" style="background:var(--sage-tint); border-radius:var(--radius-md); padding:0.85rem 1rem; font-size:13px; margin-bottom:1rem; line-height:1.55;"></div>
+        <div id="sync-login-form">
+            <div class="form-group">
+                <label>Email tài khoản Firebase</label>
+                <input type="email" id="sync-email" class="form-control" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="sync-pass" class="form-control" placeholder="••••••••">
+            </div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+            <button class="btn-soft" id="sync-logout-btn" style="display:none;" onclick="cloudSignOut()">Đăng xuất</button>
+            <div style="display:flex; gap:0.5rem; margin-left:auto;">
+                <button class="btn-soft" onclick="closeSyncModal()">Đóng</button>
+                <button class="btn-sage" id="sync-push-btn" style="display:none;" onclick="scheduleCloudPush(true)">↑ Đẩy ngay</button>
+                <button class="btn-primary" id="sync-login-btn" onclick="cloudSignIn()">Đăng nhập &amp; Đồng bộ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault(); deferredPrompt = e;
+        document.getElementById('install-pwa-btn').style.display = 'inline-flex';
+    });
+    async function installPWA() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt(); await deferredPrompt.userChoice;
+        deferredPrompt = null; document.getElementById('install-pwa-btn').style.display = 'none';
+    }
+
+    // Theme
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('theme-toggle-btn');
+        const meta = document.getElementById('meta-theme-color');
+        if (theme === 'dark') { btn.textContent = '☀ Sáng'; meta.setAttribute('content', '#101311'); }
+        else { btn.textContent = '☾ Tối'; meta.setAttribute('content', '#eff2ec'); }
+        localStorage.setItem('english_theme_v1', theme);
+    }
+    function toggleTheme() { applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'light' ? 'dark' : 'light'); }
+    applyTheme(localStorage.getItem('english_theme_v1') || 'light');
+
+    // === NATURAL VOICE ENGINE WITH UNDERSCORE PAUSE (V12/V13) ===
+    let availableVoices = [];
+    let savedVoiceURI = localStorage.getItem('english_voice_uri_v11') || '';
+    let savedVoiceRate = parseFloat(localStorage.getItem('english_voice_rate_v11')) || 0.92;
+    let speechSessionId = 0;
+    let speechPauseTimer = null;
+
+    function scoreEnglishVoice(v) {
+        const name = v.name.toLowerCase();
+        let score = 0;
+        if (v.lang === 'en-US') score += 30;
+        else if (v.lang === 'en-GB') score += 20;
+        else if (v.lang.startsWith('en')) score += 10;
+        if (name.includes('natural') || name.includes('neural')) score += 100;
+        if (name.includes('premium') || name.includes('enhanced') || name.includes('siri')) score += 90;
+        if (name.includes('google us english') || name.includes('google uk english')) score += 75;
+        if (name.includes('zoe') || name.includes('ava') || name.includes('samantha') || name.includes('aria') || name.includes('jenny') || name.includes('andrew')) score += 50;
+        if (name.includes('compact') || name.includes('espeak') || name.includes('albert') || name.includes('bells')) score -= 60;
+        return score;
+    }
+
+    function loadVoices() { if ('speechSynthesis' in window) availableVoices = window.speechSynthesis.getVoices(); }
+    if ('speechSynthesis' in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
+
+    function getBestEnglishVoice(preferredURI) {
+        if (!availableVoices.length) loadVoices();
+        const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (!enVoices.length) return null;
+        if (preferredURI) {
+            const match = enVoices.find(v => v.voiceURI === preferredURI);
+            if (match) return match;
+        }
+        return enVoices.sort((a, b) => scoreEnglishVoice(b) - scoreEnglishVoice(a))[0];
+    }
+
+    function getBestVietnameseVoice() {
+        if (!availableVoices.length) loadVoices();
+        const viVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('vi'));
+        if (!viVoices.length) return null;
+        return viVoices.find(v => /linh|natural|google|enhanced|premium/i.test(v.name)) || viVoices[0];
+    }
+
+    function isVietnameseText(text) {
+        return /[ăâđêôơưàáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ]/i.test(text);
+    }
+
+    function cleanSegmentForSpeech(text) {
+        return String(text || '').replace(/[•●◆►▶_]/g, '').replace(/\n+/g, '. ').replace(/\s{2,}/g, ' ').trim();
+    }
+
+    function speakText(rawText, overrideURI = null, overrideRate = null) {
+        if (!('speechSynthesis' in window)) return alert('Trình duyệt không hỗ trợ đọc âm thanh.');
+        window.speechSynthesis.cancel();
+        if (speechPauseTimer) { clearTimeout(speechPauseTimer); speechPauseTimer = null; }
+        speechSessionId++;
+        const currentSession = speechSessionId;
+
+        const raw = String(rawText || '');
+        const segments = raw.split(/\(?\s*_+\s*\)?/).map(cleanSegmentForSpeech).filter(Boolean);
+        if (!segments.length) return;
+
+        const rate = overrideRate || savedVoiceRate || 0.92;
+        const isVi = isVietnameseText(raw);
+        const selectedVoice = isVi ? getBestVietnameseVoice() : getBestEnglishVoice(overrideURI || savedVoiceURI);
+
+        let idx = 0;
+        function speakNext() {
+            if (currentSession !== speechSessionId || idx >= segments.length) return;
+            const utter = new SpeechSynthesisUtterance(segments[idx]);
+            utter.rate = rate; utter.pitch = 1.0;
+            if (isVi) {
+                if (selectedVoice) utter.voice = selectedVoice;
+                utter.lang = 'vi-VN';
+            } else {
+                if (selectedVoice) { utter.voice = selectedVoice; utter.lang = selectedVoice.lang; }
+                else utter.lang = 'en-US';
+            }
+            utter.onend = () => {
+                if (currentSession !== speechSessionId) return;
+                idx++;
+                if (idx < segments.length) speechPauseTimer = setTimeout(speakNext, 480);
+            };
+            window.speechSynthesis.speak(utter);
+        }
+        speakNext();
+    }
+
+    function openVoiceModal() {
+        loadVoices();
+        const sel = document.getElementById('v-select-voice');
+        const enVoices = availableVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en')).sort((a, b) => scoreEnglishVoice(b) - scoreEnglishVoice(a));
+        if (enVoices.length === 0) {
+            sel.innerHTML = `<option value="">Mặc định hệ thống (en-US)</option>`;
+        } else {
+            const best = getBestEnglishVoice(savedVoiceURI);
+            sel.innerHTML = enVoices.map(v => {
+                const isHigh = /natural|neural|premium|enhanced|siri|google/i.test(v.name);
+                const label = `${isHigh ? '★ ' : ''}${v.name} (${v.lang})`;
+                const selected = best && v.voiceURI === best.voiceURI ? 'selected' : '';
+                return `<option value="${escapeHtml(v.voiceURI)}" ${selected}>${escapeHtml(label)}</option>`;
+            }).join('');
+        }
+        document.getElementById('v-select-rate').value = String(savedVoiceRate);
+        document.getElementById('voice-modal').classList.add('open');
+    }
+    function closeVoiceModal() { document.getElementById('voice-modal').classList.remove('open'); }
+    function testSelectedVoice() {
+        speakText("Good morning! All customers must present a valid license _____ participating in the test drive.", document.getElementById('v-select-voice').value, parseFloat(document.getElementById('v-select-rate').value) || 0.92);
+    }
+    function saveVoiceSettings() {
+        savedVoiceURI = document.getElementById('v-select-voice').value;
+        savedVoiceRate = parseFloat(document.getElementById('v-select-rate').value) || 0.92;
+        localStorage.setItem('english_voice_uri_v11', savedVoiceURI);
+        localStorage.setItem('english_voice_rate_v11', String(savedVoiceRate));
+        closeVoiceModal();
+    }
+
+    // Streak
+    let streakData = JSON.parse(localStorage.getItem('english_streak_v1')) || { count: 0, lastDate: null };
+    function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function recordStudyActivity() {
+        const today = getTodayStr();
+        if (streakData.lastDate === today) return;
+        const y = new Date(); y.setDate(y.getDate() - 1);
+        const yStr = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+        streakData.count = (streakData.lastDate === yStr) ? streakData.count + 1 : 1;
+        streakData.lastDate = today;
+        localStorage.setItem('english_streak_v1', JSON.stringify(streakData));
+        renderStreak();
+    }
+    function renderStreak() { document.getElementById('stat-streak').textContent = `${streakData.count} ngày`; }
+
+    // DUAL TRACK
+    let activeTrack = localStorage.getItem('english_active_track_v8') || 'toeic';
+
+    const trackCategories = {
+        toeic: ["Ngữ pháp Part 5-6", "Mẹo Nghe Part 1-4", "Đọc hiểu Part 7", "Từ vựng TOEIC"],
+        speaking: ["Chào đón & Small Talk", "Tư vấn & Thông số xe", "Báo giá & Đặt lịch", "Giao tiếp đời sống"]
+    };
+
+    const roadmaps = {
+        toeic: [
+            { tag: "TUẦN 1", week: "Phản xạ Nghe Part 1 & Part 2", goal: "Nghe hiểu 80% câu hỏi ngắn, né bẫy đồng âm và từ đa nghĩa", tasks: [
+                { id: "toeic_1", title: "Luyện nghe chép chính tả 50 câu TOEIC Part 2", desc: "Tập trung bắt từ để hỏi (Who, What, When, Where, Why, How) ngay 2 giây đầu." },
+                { id: "toeic_2", title: "Nắm trọn 15 động từ mô tả tranh hay ra nhất Part 1", desc: "Phân biệt trạng thái bị động (is being V3) và trạng thái tĩnh (is V3)." },
+                { id: "toeic_3", title: "Làm 1 bài Mini-test Part 1–2 bấm giờ thật", desc: "Ghi lại các câu bị dính bẫy đồng âm vào Kho Kiến Thức TOEIC." }
+            ]},
+            { tag: "TUẦN 2", week: "Ngữ pháp tốc độ cao Part 5", goal: "Chốt đáp án câu Từ loại & Thì động từ trong 5–10 giây", tasks: [
+                { id: "toeic_4", title: "Giải 75 câu Từ loại (Danh - Tính - Động - Trạng) Part 5", desc: "Áp dụng bảng đuôi từ loại ở mục 12 Thì để làm nhanh không cần dịch hết câu." },
+                { id: "toeic_5", title: "Giải 50 câu chia Thì động từ & Câu điều kiện", desc: "Đối chiếu dấu hiệu nhận biết trong Bảng 12 thì." },
+                { id: "toeic_6", title: "Tổng hợp 30 cặp giới từ & liên từ hay gây nhầm lẫn", desc: "Phân biệt Because / Because of, Although / Despite, While / During." }
+            ]},
+            { tag: "TUẦN 3", week: "Nghe hiểu hội thoại Part 3 & Part 4", goal: "Đọc lướt câu hỏi trước khi băng chạy và bắt đúng ý chính", tasks: [
+                { id: "toeic_7", title: "Luyện kỹ thuật Skimming 5 giây cho 15 đoạn Part 3", desc: "Gạch chân từ khóa trong câu hỏi trước khi audio bắt đầu đọc." },
+                { id: "toeic_8", title: "Giải 10 bài nói ngắn Part 4 (Thông báo, Quảng cáo, Cuộc gọi)", desc: "Nghe kỹ câu hỏi về nghề nghiệp, địa điểm và hành động tiếp theo." },
+                { id: "toeic_9", title: "Luyện dạng câu hỏi kết hợp biểu đồ/bảng biểu (Graphic)", desc: "Đối chiếu thông tin đọc trên băng với cột dữ liệu tương ứng trên bảng." }
+            ]},
+            { tag: "TUẦN 4", week: "Đọc hiểu Part 6–7 & Full Test 120 phút", goal: "Quản lý thời gian đọc hiểu và hoàn thành Full Mock Test", tasks: [
+                { id: "toeic_10", title: "Giải 15 đoạn văn Part 6 & Email/Thông báo đơn Part 7", desc: "Luyện kỹ năng tìm từ khóa (Scanning) và câu điền vào chỗ trống." },
+                { id: "toeic_11", title: "Luyện 5 bộ đoạn văn đôi / ba (Double & Triple Passages)", desc: "Rèn kỹ năng liên kết thông tin chéo giữa email, hóa đơn và lịch trình." },
+                { id: "toeic_12", title: "Làm 1 đề Full Test 200 câu & Ghi điểm vào Nhật ký", desc: "Bấm giờ đúng 120 phút, chấm điểm và phân tích các Part mất điểm nhiều nhất." }
+            ]}
+        ],
+        speaking: [
+            { tag: "TUẦN 1", week: "Chào đón khách & Bắt chuyện tự nhiên", goal: "Tự tin tiếp đón, mời nước và duy trì 3 phút Small Talk tại showroom", tasks: [
+                { id: "spk_1", title: "Thuộc lòng 10 mẫu câu chào đón & mời nước chuẩn dịch vụ cao cấp", desc: "Luyện ngữ điệu thân thiện, nhấn trọng âm tự nhiên thay vì đọc đều đều." },
+                { id: "spk_2", title: "Thực hành 5 câu hỏi mở khai thác nhu cầu khách hàng", desc: "Hỏi về mục đích sử dụng (gia đình, công việc, thể thao) và ngân sách dự kiến." },
+                { id: "spk_3", title: "Role-play 3 phút tiếp khách nước ngoài với AI", desc: "Tập phản xạ trả lời không dịch thầm trong đầu khi khách nói 'I'm just looking around'." }
+            ]},
+            { tag: "TUẦN 2", week: "Tư vấn sản phẩm & Thông số xe dễ hiểu", goal: "Thuyết trình trôi chảy 2–3 phút về 1 mẫu xe chủ lực", tasks: [
+                { id: "spk_4", title: "Nạp 30 từ vựng ngoại thất, nội thất & an toàn ô tô vào Flashcard", desc: "Dùng nút 🔊 nghe và đọc nhại chuẩn âm đuôi (spacious, safety, engine, torque)." },
+                { id: "spk_5", title: "Soạn & luyện nói bài giới thiệu 1 dòng Sedan hoặc SUV chủ lực", desc: "Tập trung nêu lợi ích thực tế cho người lái thay vì chỉ đọc thuộc thông số khô khan." },
+                { id: "spk_6", title: "Luyện cách so sánh 2 phiên bản xe bằng tiếng Anh đơn giản", desc: "Dùng cấu trúc so sánh hơn/nhất để giúp khách dễ chốt phương án phù hợp." }
+            ]},
+            { tag: "TUẦN 3", week: "Đặt lịch lái thử, Báo giá & Xử lý thắc mắc", goal: "Xử lý mượt 5 tình huống hỏi đáp thực tế khi tư vấn bán hàng", tasks: [
+                { id: "spk_7", title: "Luyện hội thoại mời khách lái thử & chốt lịch hẹn cụ thể", desc: "Xác nhận ngày, giờ, giấy tờ cần mang theo (bằng lái xe) thật rõ ràng." },
+                { id: "spk_8", title: "Thực hành trao đổi về giá, trả góp, bảo hành & thời gian giao xe", desc: "Dùng mẫu câu lịch sự khi cần kiểm tra lại thông tin với quản lý." },
+                { id: "spk_9", title: "Luyện xử lý khéo léo khi khách chê giá cao hoặc muốn cân nhắc thêm", desc: "Giữ thái độ tôn trọng, hẹn gửi báo giá chi tiết qua email/WhatsApp." }
+            ]},
+            { tag: "TUẦN 4", week: "Giao tiếp đời sống & Email chăm sóc khách", goal: "Giao tiếp tự tin ngoài đời sống và viết 3 mẫu email chuẩn chỉnh", tasks: [
+                { id: "spk_10", title: "Thực hành 4 tình huống đời sống: Gọi cà phê, Nhà hàng, Mua sắm, Du lịch", desc: "Luyện phản xạ nghe - đáp nhanh trong các cuộc trò chuyện thường ngày." },
+                { id: "spk_11", title: "Viết 3 mẫu email chuẩn: Xác nhận lái thử, Gửi báo giá, Cảm ơn sau giao xe", desc: "Lưu thẳng 3 mẫu này vào Kho Kiến Thức để dùng lại ngay khi cần." },
+                { id: "spk_12", title: "Tổng kết: Role-play trọn quy trình tiếp khách 5 phút không nhìn tài liệu", desc: "Từ lúc khách bước vào showroom đến lúc hẹn lịch lái thử thành công." }
+            ]}
+        ]
+    };
+
+    const defaultQuizzes = [
+        {
+            id: "q_toeic_starter", track: "toeic", title: "Đề mẫu: TOEIC Part 5 Ngữ pháp & Từ loại (5 câu)", source: "Mẫu khởi tạo", date: "Mặc định",
+            questions: [
+                { q: "All customers must present a valid driver's license _____ participating in the test drive.", options: ["before", "because", "although", "unless"], answer: 0, explain: "Sau chỗ trống là V-ing (participating) và xét nghĩa 'trước khi tham gia lái thử' -> chọn 'before'." },
+                { q: "The service center has _____ improved its turnaround time for routine maintenance.", options: ["significant", "significantly", "significance", "signify"], answer: 1, explain: "Giữa trợ động từ 'has' và động từ chính 'improved' cần một Trạng từ (Adv) để bổ nghĩa -> chọn 'significantly'." },
+                { q: "Ms. Tran _____ the final sales report to the regional director yesterday afternoon.", options: ["submits", "will submit", "submitted", "has submitted"], answer: 2, explain: "Có mốc thời gian quá khứ rõ ràng 'yesterday afternoon' -> chia thì Quá khứ đơn (submitted)." },
+                { q: "Please review the _____ brochure for complete details on warranty coverage.", options: ["attach", "attaching", "attached", "attachment"], answer: 2, explain: "Cần một Tính từ (quá khứ phân từ mang nghĩa bị động 'được đính kèm') đứng trước danh từ 'brochure' -> chọn 'attached'." },
+                { q: "By the end of next quarter, the dealership _____ over 300 electric vehicles.", options: ["delivers", "delivered", "will have delivered", "is delivering"], answer: 2, explain: "Cấu trúc 'By + mốc thời gian tương lai (the end of next quarter)' là dấu hiệu chuẩn của thì Tương lai hoàn thành (will have + V3)." }
+            ]
+        },
+        {
+            id: "q_spk_starter", track: "speaking", title: "Tình huống mẫu: Tiếp khách & Tư vấn Showroom (5 câu)", source: "Mẫu khởi tạo", date: "Mặc định",
+            questions: [
+                { q: "Khách nước ngoài bước vào showroom và nói: 'Hi, I'm just looking around.' Câu đáp lại nào chuyên nghiệp và tạo sự thoải mái nhất?", options: ["Okay, tell me if you want to buy.", "Feel free to take your time, and let me know if any model catches your eye.", "Why don't you buy a car today?", "You must register your name first."], answer: 1, explain: "'Feel free to take your time...' (Cứ tự nhiên xem ạ...) thể hiện sự tôn trọng, không gây áp lực cho khách." },
+                { q: "Bạn muốn hỏi khách đang tìm dòng xe gia đình hay xe thể thao để dễ tư vấn. Câu nào tự nhiên nhất?", options: ["Are you looking for a spacious family SUV or something sportier for daily driving?", "Do you have family or sport?", "Which car do you want to pay?", "Is your family big?"], answer: 0, explain: "Cấu trúc 'Are you looking for [A] or [B]?' rất lịch sự và giúp định hướng nhu cầu nhanh." },
+                { q: "Khách hỏi giá lăn bánh nhưng bạn cần kiểm tra lại chương trình ưu đãi tháng này. Bạn nói thế nào cho chuyên nghiệp?", options: ["I don't know, wait here.", "Let me double-check this month's promotion with my manager and get right back to you.", "Maybe it is very expensive.", "You can search it on Google."], answer: 1, explain: "'Let me double-check ... and get right back to you' là mẫu câu vàng trong dịch vụ khách hàng cao cấp." },
+                { q: "Bạn muốn mời khách ngồi thử vào khoang lái để cảm nhận sự êm ái của ghế da. Câu nào chuẩn xác nhất?", options: ["Sit inside the car now.", "Would you like to step inside and experience the interior comfort?", "Open the door and sit down.", "You should try the chair."], answer: 1, explain: "Dùng 'Would you like to step inside and experience...' mang sắc thái trang trọng, chuẩn showroom xe sang." },
+                { q: "Khách đồng ý lái thử vào sáng thứ Bảy. Câu xác nhận lịch hẹn nào đầy đủ và lịch sự nhất?", options: ["Great! I'll reserve the car for 10 AM this Saturday. Please remember to bring your driver's license.", "Okay, come Saturday morning.", "Saturday 10 AM, don't be late.", "We have a car on Saturday."], answer: 0, explain: "Xác nhận rõ giờ ('reserve the car for 10 AM') và nhắc khéo mang bằng lái xe ('Please remember to bring...')." }
+            ]
+        }
+    ];
+
+    const defaultKnowledge = [
+        { id: "k_toeic_1", track: "toeic", category: "Mẹo Nghe Part 1-4", date: "Mẫu khởi tạo", title: "Quy tắc vàng né bẫy TOEIC Part 2", body: "• Câu hỏi Wh- (Who/Where/When/Why) KHÔNG BAO GIỜ trả lời Yes/No.\n• Cẩn thận đáp án lặp lại từ đồng âm hoặc từ đa nghĩa.\n• Đáp án dạng 'I'm not sure / Let me check' có tỷ lệ đúng rất cao." },
+        { id: "k_spk_1", track: "speaking", category: "Chào đón & Small Talk", date: "Mẫu khởi tạo", title: "Mẫu câu chào đón & Khai thác nhu cầu khách hàng (Showroom)", body: "• Good morning! Welcome to our showroom. How may I assist you today?\n• Are you looking for a specific model, or just browsing around?\n• May I offer you a cup of coffee or some cold water while we talk?\n• Would you like to take a closer look at the interior, or schedule a test drive?" }
+    ];
+
+    // Load States
+    let savedState = JSON.parse(localStorage.getItem('english_roadmap_v8')) || {};
+    let customTasks = JSON.parse(localStorage.getItem('english_custom_tasks_v8')) || { toeic: [[], [], [], []], speaking: [[], [], [], []] };
+    let knowledgeCards = JSON.parse(localStorage.getItem('english_vault_v8')) || defaultKnowledge;
+    const v17NotebookCards = [
+        {
+            id: "nb_v16_t1", track: "toeic", category: "Ngữ pháp Part 5-6", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Quy tắc 1: Nhận diện từ loại qua hậu tố (Word Forms)",
+            body: "• Mục tiêu: Hoàn thành Part 5 trong 10 phút (15–20 giây/câu).\n• Công thức: a/an/the / TTSH + [Tính từ / Adj] + Danh từ / Noun.\n• Hậu tố nhanh: N (-tion, -ment, -ness, -ity, -ance/-ence) | Adj (-able/-ible, -ive, -ous, -ful, -al) | Adv (-ly) | V (-ize, -ate, -en, -ify).\n\n▶ Ví dụ mô phỏng:\nThe board of directors requested a ______ explanation of the proposed restructuring plan.\n(A) detail   (B) detailed   (C) detailing   (D) details\n\n✓ Đáp án: (B) detailed\n• Giải thích nhanh: Sau mạo từ \"a\" và trước danh từ \"explanation\" bắt buộc là Tính từ bổ nghĩa. Chọn ngay (B) không cần dịch cả câu."
+        },
+        {
+            id: "nb_v16_t2", track: "toeic", category: "Ngữ pháp Part 5-6", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Quy tắc 2–4: Hòa hợp Chủ-Vị, Thì động từ & Thể bị động",
+            body: "【Quy tắc 2: Hòa hợp Chủ ngữ – Động từ】\n• Công thức: Danh từ chính + [Giới từ + Danh từ phụ] + Động từ (chia theo N chính).\n▶ VD: The list of suppliers and contractor contact details ______ updated yesterday afternoon.\n(A) were   (B) was   (C) are   (D) have been\n✓ Đáp án: (B) was — Chủ ngữ chính là số ít \"The list\" (không chia theo suppliers/details) + quá khứ \"yesterday\".\n\n【Quy tắc 3: Dấu hiệu thời gian & Thì động từ】\n• Công thức: Since + mốc thời gian / For + khoảng thời gian -> Hiện tại hoàn thành (have/has + V3/ed).\n▶ VD: Ms. Davis ______ as the lead financial auditor since the regional branch opened in 2018.\n(A) works   (B) worked   (C) has worked   (D) is working\n✓ Đáp án: (C) has worked — Có \"since + mốc quá khứ\" nên chốt Hiện tại hoàn thành trong 3 giây.\n\n【Quy tắc 4: Thể bị động thương mại】\n• Công thức: Chủ ngữ là vật/sự việc + không có tân ngữ theo sau -> be + V3/ed.\n▶ VD: The quarterly budget proposal ______ by the executive committee after a two-hour review.\n(A) approved   (B) was approved   (C) approving   (D) has approved\n✓ Đáp án: (B) was approved — Bản đề xuất không tự phê duyệt được + theo sau có \"by\"."
+        },
+        {
+            id: "nb_v16_t3", track: "toeic", category: "Ngữ pháp Part 5-6", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Quy tắc 5–6: Giới từ hạn chót (By/Until) & Liên từ vs. Giới từ",
+            body: "【Quy tắc 5: Giới từ chỉ hạn chót (By vs. Until)】\n• Công thức: Hạn chót (Deadline) hoàn tất dứt điểm -> By; trạng thái kéo dài liên tục -> Until.\n▶ VD: All department managers must submit their annual performance evaluations ______ Friday at 5:00 PM.\n(A) until   (B) by   (C) during   (D) between\n✓ Đáp án: (B) by — \"Friday at 5:00 PM\" là mốc hạn chót để hoàn tất việc nộp báo cáo.\n\n【Quy tắc 6: Liên từ vs. Giới từ】\n• Công thức: Liên từ (Although, Because, While) + S + V | Giới từ (Despite, Because of, Due to) + Cụm N / V-ing.\n▶ VD: ______ severe weather conditions caused flight delays, the keynote speaker arrived on time for the conference.\n(A) Although   (B) Despite   (C) Because of   (D) Regardless of\n✓ Đáp án: (A) Although — Sau chỗ trống là mệnh đề đầy đủ (S + caused + O) -> loại hết giới từ B, C, D. Hai vế tương phản nên chọn Although."
+        },
+        {
+            id: "nb_v16_t4", track: "toeic", category: "Ngữ pháp Part 5-6", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Quy tắc 7–9: Điều kiện/Đảo ngữ, V-ing/To-V & Đại từ quan hệ",
+            body: "【Quy tắc 7: Câu điều kiện & Đảo ngữ】\n• Công thức: Should + S + V-bare... = If + S + V(hiện tại)...\n▶ VD: ______ you require any assistance with the newly installed software, please contact the IT support desk.\n(A) Had   (B) Were   (C) Should   (D) Unless\n✓ Đáp án: (C) Should — Vế sau là câu mệnh lệnh (\"please contact...\") + vế trước có V nguyên mẫu \"require\" -> Đảo ngữ điều kiện loại 1.\n\n【Quy tắc 8: Danh động từ (V-ing) & To-V】\n• Công thức: decide/plan/agree + To-V | look forward to / be committed to + V-ing.\n▶ VD: We look forward to ______ your company's delegation at the upcoming international trade expo.\n(A) welcome   (B) welcomed   (C) welcoming   (D) be welcomed\n✓ Đáp án: (C) welcoming — \"to\" trong \"look forward to\" là giới từ nên bắt buộc đi với V-ing.\n\n【Quy tắc 9: Đại từ quan hệ】\n• Công thức: Noun (người) + Who + V | Vật + Which | N1 + Whose + N2.\n▶ VD: The consultant ______ designed the customer engagement strategy will deliver a workshop next week.\n(A) which   (B) who   (C) whose   (D) whom\n✓ Đáp án: (B) who — Tiền từ \"The consultant\" chỉ người, ngay sau là động từ \"designed\" -> cần chủ ngữ chỉ người."
+        },
+        {
+            id: "nb_v16_t5", track: "toeic", category: "Từ vựng TOEIC", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Quy tắc 10: Cụm từ kết hợp thương mại (Business Collocations)",
+            body: "• Các cụm chuẩn hay ra nhất: launch a campaign, meet/extend a deadline, address/handle a complaint, make a decision/presentation, submit a report/proposal, postpone a meeting.\n\n▶ Ví dụ mô phỏng:\nThe marketing team will ______ a digital advertising campaign across three major platforms next month.\n(A) open   (B) launch   (C) begin   (D) create\n\n✓ Đáp án: (B) launch\n• Giải thích nhanh: Cứ 6 câu Reading có 1 câu kiểm tra Collocation. Trong kinh doanh luôn dùng \"launch a campaign\" (tung chiến dịch), không dùng open hay begin."
+        },
+        {
+            id: "nb_v16_t6", track: "toeic", category: "Mẹo Nghe Part 1-4", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Mẹo né 5 bẫy kinh điển TOEIC Listening Part 2 (Kèm câu mẫu)",
+            body: "1. Bẫy Wh- trả lời Yes/No:\n• Audio: \"When is the new printer being delivered?\"\n  (A) In the supply room. (Bẫy Where)\n  (B) By Thursday afternoon. ✓ ĐÚNG\n  (C) Yes, it prints in color. (Bẫy Yes/No + lặp từ print)\n\n2. Bẫy từ đồng âm khác nghĩa (Homonym):\n• Audio: \"Where can I park my car?\"\n  (A) In the lot behind the building. ✓ ĐÚNG\n  (B) The park opens at nine. (Bẫy park = công viên)\n  (C) No, tomorrow morning. (Bẫy Yes/No)\n\n3. Bẫy từ phát âm gần giống:\n• Audio: \"Who's going to copy the contract?\"\n  (A) I'd like a coffee, please. (Bẫy copy/coffee)\n  (B) Daniel said he would. ✓ ĐÚNG\n  (C) Yes, at the front desk. (Bẫy Yes/No)\n\n4. Bẫy cùng chủ đề (Same-topic):\n• Audio: \"How was your flight to Singapore?\"\n  (A) Your boarding pass, please. (Cùng chủ đề sân bay nhưng lạc đề)\n  (B) A bit bumpy, but on time. ✓ ĐÚNG\n  (C) Yes, at terminal two.\n\n5. Câu trả lời gián tiếp (~50% là đáp án đúng):\n• Audio: \"Should I order lunch for the team now?\"\n  (A) The meeting was canceled. ✓ ĐÚNG (Gián tiếp: hủy họp nên khỏi đặt)\n  (B) A table for four. (Lạc đề)\n  (C) Yes, I ordered it last week. (Lặp từ + sai thì)\n• Mẹo: Rất hay đúng với \"I'm not sure\", \"It hasn't been decided yet\", \"Let me check\"."
+        },
+        {
+            id: "nb_v16_t7", track: "toeic", category: "Mẹo Nghe Part 1-4", date: "NotebookLM • Đầy đủ VD", noAudio: true,
+            title: "Mẹo né 2 bẫy TOEIC Listening Part 3 (Kèm hội thoại mẫu)",
+            body: "【Bẫy 1: Từ khóa nhắc lại nguyên văn (Verbatim Distractor)】\n• Hội thoại mẫu:\n  Man: I was thinking we could book the Grand Hotel for our annual conference since it has a large auditorium.\n  Woman: Actually, their prices went up significantly this year. I think the Riverside Convention Center would fit our budget much better.\n  Man: Good point. Let me call Riverside right now.\n• Câu hỏi: Where will the event most likely take place?\n  (A) Grand Hotel (BẪY: nhắc rõ ở câu đầu nhưng bị bác bỏ)\n  (B) Riverside Convention Center ✓ ĐÚNG\n• Mẹo: Chú ý các từ chuyển hướng như Actually, But, However, Instead.\n\n【Bẫy 2: Nhầm vai người nói (Speaker Role Confusion)】\n• Hội thoại mẫu:\n  Woman: I noticed the projector in meeting room B is flickering. Should I submit a maintenance ticket?\n  Man: Don't worry, I'll take care of submitting the ticket. Could you print out the handouts for the attendees instead?\n  Woman: Sure, I'll do that right away.\n• Câu hỏi: What will the woman do next?\n  (A) Submit a maintenance ticket (BẪY: việc của người đàn ông)\n  (B) Print out handouts ✓ ĐÚNG\n• Mẹo: Tận dụng 8 giây nghỉ đọc trước câu hỏi và gạch chân chữ Woman hay Man."
+        },
+        {
+            id: "nb_v16_s1", track: "speaking", category: "Chào đón & Small Talk", date: "NotebookLM • Đầy đủ VD", noAudio: false,
+            title: "Nhóm 1: 7 mẫu câu Chào đón khách hàng & Mở đầu tương tác",
+            body: "1. \"Hello, how can I help you today?\"\n   • Tình huống: Chào khách bước vào văn phòng hoặc bắt máy tổng đài.\n   • Đối thoại: \"Hello, how can I help you today?\" – \"Hi, I have a 2:00 PM appointment with Ms. Sandra.\"\n\n2. \"Good morning, welcome to our showroom! How may I assist you today?\"\n   • Tình huống: Mở đầu trang trọng tại sảnh công ty, showroom hoặc ngân hàng.\n\n3. \"Good evening, welcome to our showroom. We're glad you're here.\"\n   • Tình huống: Đón tiếp khách vào buổi tối tạo cảm giác nồng hậu.\n\n4. \"Welcome back, Mr. Davis. It's wonderful to see you again.\"\n   • Tình huống: Chào khách quen/khách VIP quay lại, gọi đúng tên riêng.\n\n5. \"Thank you for contacting customer support. My name is Alex.\"\n   • Tình huống: Câu mở đầu chuẩn khi trực tổng đài hoặc Live Chat.\n\n6. \"We have your reservation right here. Let me get you checked in.\"\n   • Tình huống: Tiếp nhận khách đã đặt lịch hẹn / đặt chỗ trước.\n\n7. \"Thank you for your patience. I'll be with you in just a moment.\"\n   • Tình huống: Xoa dịu lịch sự khi khách phải chờ trong giờ cao điểm."
+        },
+        {
+            id: "nb_v16_s2", track: "speaking", category: "Tư vấn & Thông số xe", date: "NotebookLM • Đầy đủ VD", noAudio: false,
+            title: "Nhóm 2: 8 mẫu câu Giới thiệu sản phẩm & Đưa ra giải pháp",
+            body: "1. \"Based on your requirements, this solution would give you the best long-term results.\"\n   • Tình huống: Tư vấn cho khách hàng phương án tối ưu tập trung vào lợi ích lâu dài.\n\n2. \"Let me check the available options and explain how we can proceed.\"\n   • Tình huống: Trấn an khách khi cần kiểm tra hệ thống trước khi chốt bước tiếp theo.\n\n3. \"Here's what we can do to resolve this for you right away.\"\n   • Tình huống: Chuyển hướng tích cực vào giải pháp cụ thể thay vì xin lỗi suông.\n\n4. \"While we are unable to process a cash refund, here's what we can do: we can offer an immediate store credit.\"\n   • Tình huống: Từ chối khéo yêu cầu ngoài chính sách và đưa phương án thay thế ngay.\n\n5. \"That model is currently out of stock, but let me check if another branch has it available.\"\n   • Tình huống: Xử lý khi mẫu xe/sản phẩm khách hỏi đang tạm hết hàng tại chi nhánh.\n\n6. \"Our policy doesn't usually allow for that, but let me check what alternatives we have.\"\n   • Tình huống: Thể hiện sự linh hoạt hỗ trợ khách hàng khó tính mà vẫn giữ nguyên tắc.\n\n7. \"This item is on promotion today and comes with a full one-year warranty.\"\n   • Tình huống: Nêu thêm giá trị gia tăng (khuyến mãi & bảo hành) để chốt đơn.\n\n8. \"Since you mentioned it's a special occasion, would you like me to check the upgrade rate for a suite?\"\n   • Tình huống: Gợi ý nâng cấp phiên bản/dịch vụ (upselling) tinh tế theo nhu cầu khách."
+        },
+        {
+            id: "nb_v16_s3", track: "speaking", category: "Báo giá & Đặt lịch", date: "NotebookLM • Đầy đủ VD", noAudio: false,
+            title: "Nhóm 3: 8 mẫu câu Đặt lịch hẹn, Chuyển tiếp & Làm rõ thông tin",
+            body: "1. \"Could you tell me when the issue first started?\"\n   • Tình huống: Dùng câu hỏi gián tiếp để khai thác thông tin kỹ thuật thật nhã nhặn.\n\n2. \"Just to confirm, you received the blue item instead of the black one, is that right?\"\n   • Tình huống: Xác nhận lại chi tiết sai sót để tránh hiểu lầm.\n\n3. \"May I put you on a brief hold while I check the tracking information?\"\n   • Tình huống: Luôn xin phép lịch sự trước khi giữ máy điện thoại của khách.\n\n4. \"Our billing team handles that. With your permission, may I transfer you and brief the specialist on your situation?\"\n   • Tình huống: Chuyển máy cho chuyên viên mà không bắt khách kể lại từ đầu.\n\n5. \"Could you please confirm your order number so I can check our system?\"\n   • Tình huống: Yêu cầu mã đơn hàng / thông tin đặt chỗ một cách chuyên nghiệp.\n\n6. \"From what I understand, the issue you're experiencing is difficulty signing in via the mobile app — have I got that right?\"\n   • Tình huống: Tóm tắt lại vấn đề (Paraphrase) để khách thấy mình được lắng nghe trọn vẹn.\n\n7. \"You can expect an update from us by Thursday at 3:00 PM.\"\n   • Tình huống: Cam kết mốc thời gian phản hồi cụ thể giúp khách an tâm.\n\n8. \"If you can email me the proof of purchase, then I can process the exchange immediately.\"\n   • Tình huống: Cấu trúc \"If you can... then I can...\" hướng dẫn khách phối hợp xử lý nhanh."
+        },
+        {
+            id: "nb_v16_s4", track: "speaking", category: "Báo giá & Đặt lịch", date: "NotebookLM • Đầy đủ VD", noAudio: false,
+            title: "Nhóm 4: 7 mẫu câu Viết Email thương mại & Xử lý khiếu nại",
+            body: "1. \"I understand how frustrating that must be, and I will personally look into it.\"\n   • Tình huống: Thấu cảm chân thành khi khách hàng đang bức xúc vì dịch vụ gián đoạn.\n\n2. \"Thank you for bringing this matter to our attention.\"\n   • Tình huống: Cảm ơn phản hồi đóng góp trong email phản hồi sự cố.\n\n3. \"I sincerely apologize for the delay and any inconvenience this has caused you.\"\n   • Tình huống: Lời xin lỗi chính thức, lịch thiệp gửi đối tác hoặc khách hàng.\n\n4. \"Please find attached the updated proposal and pricing schedule for your review.\"\n   • Tình huống: Thông báo tệp báo giá/đề xuất đính kèm trong email thương mại.\n\n5. \"If a return is approved, we will send detailed shipping instructions prior to dispatch.\"\n   • Tình huống: Hướng dẫn quy trình đổi trả hàng hóa rõ ràng qua văn bản.\n\n6. \"Please let us know if there is anything else we can assist you with.\"\n   • Tình huống: Câu kết email hỗ trợ cởi mở, chu đáo.\n\n7. \"Thank you for being our customer, and please don't hesitate to contact us if you need further assistance.\"\n   • Tình huống: Câu kết tri ân duy trì mối quan hệ hợp tác lâu dài."
+        }
+    ];
+
+    function shouldHideAudio(card) {
+        if (!card) return true;
+        if (card.noAudio === true) return true;
+        const meta = `${card.title || ''} ${card.category || ''}`;
+        if (/quy tắc|mẹo|bẫy|cách né/i.test(meta) && isVietnameseText(card.body || '')) return true;
+        return false;
+    }
+
+    function extractEnglishForSpeech(text) {
+        const quoted = [...String(text || '').matchAll(/"([^"]+)"/g)].map(m => m[1]).filter(s => !isVietnameseText(s));
+        if (quoted.length > 0) return quoted.join('. ');
+        return String(text || '');
+    }
+
+    if (!localStorage.getItem('english_merged_v17')) {
+        v17NotebookCards.forEach(newCard => {
+            const idx = knowledgeCards.findIndex(c => c.id === newCard.id);
+            if (idx !== -1) {
+                knowledgeCards[idx] = { ...knowledgeCards[idx], ...newCard };
+            } else {
+                knowledgeCards.push(newCard);
+            }
+        });
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        localStorage.setItem('english_merged_v17', '1');
+    }
+
+
+    let customQuizzes = JSON.parse(localStorage.getItem('english_quizzes_v9')) || [];
+    let pomoSessions = parseInt(localStorage.getItem('english_pomo_count_v1')) || 0;
+    document.getElementById('stat-pomo').textContent = pomoSessions;
+
+    // Quiz Room
+    let quizScores = JSON.parse(localStorage.getItem('english_quiz_scores_v1')) || {};
+    let activeQuizId = null, userAnswers = {}, quizSubmitted = false;
+
+    function getTrackQuizzes() { return [...customQuizzes, ...defaultQuizzes].filter(q => (q.track || 'toeic') === activeTrack); }
+    function jumpToQuizRoom() {
+        const tabs = document.querySelectorAll('.nav-tab');
+        switchTab('quizroom', tabs[4]);
+        document.getElementById('tab-quizroom').scrollIntoView({ behavior: 'smooth' });
+    }
+    function speakQuizQuestion(qIdx) {
+        const currentQuiz = getTrackQuizzes().find(q => q.id === activeQuizId);
+        if (currentQuiz && currentQuiz.questions[qIdx]) speakText(currentQuiz.questions[qIdx].q);
+    }
+    function speakQuizOption(event, qIdx, oIdx) {
+        event.stopPropagation();
+        const currentQuiz = getTrackQuizzes().find(q => q.id === activeQuizId);
+        if (currentQuiz && currentQuiz.questions[qIdx] && currentQuiz.questions[qIdx].options[oIdx]) speakText(currentQuiz.questions[qIdx].options[oIdx]);
+    }
+
+    function renderQuizRoom() {
+        document.getElementById('quiz-room-heading').textContent = activeTrack === 'toeic'
+            ? '🎯 Phòng Luyện Tập — Luyện thi TOEIC'
+            : '🚘 Phòng Luyện Tập — Giao tiếp Showroom';
+
+        const list = getTrackQuizzes();
+        const sidebar = document.getElementById('quiz-list-sidebar');
+        const stage = document.getElementById('quiz-stage');
+
+        if (!list.find(q => q.id === activeQuizId)) {
+            activeQuizId = list.length ? list[0].id : null;
+            const saved = activeQuizId && quizScores[activeQuizId];
+            userAnswers = saved && saved.answers ? { ...saved.answers } : {};
+            quizSubmitted = !!saved;
+        }
+
+        sidebar.innerHTML = list.map(q => {
+            const isCustom = q.id.startsWith('cq_');
+            const sc = quizScores[q.id];
+            return `
+                <div style="display:flex; gap:0.35rem;">
+                    <button class="quiz-select-btn ${q.id === activeQuizId ? 'active' : ''}" onclick="selectQuiz('${q.id}')">
+                        <span>${escapeHtml(q.title)}</span>
+                        <span style="font-family:var(--font-mono); font-size:11px; opacity:0.75; white-space:nowrap;">${sc ? `${sc.correct}/${sc.total}` : `${q.questions.length}c`}</span>
+                    </button>
+                    ${isCustom ? `<button class="btn-ghost" style="padding:0 0.6rem;" onclick="deleteCustomQuiz('${q.id}')">✕</button>` : ''}
+                </div>
+            `;
+        }).join('');
+
+        const currentQuiz = list.find(q => q.id === activeQuizId);
+        if (!currentQuiz) {
+            stage.innerHTML = `<div class="card" style="text-align:center; padding:3rem 1.5rem; color:var(--ink-muted);">Chưa có bộ đề nào. Bấm <strong>📥 Nạp đề JSON</strong> để thêm đề từ NotebookLM nhé!</div>`;
+            return;
+        }
+
+        let resultBanner = '';
+        if (quizSubmitted) {
+            let correct = 0;
+            currentQuiz.questions.forEach((item, idx) => { if (userAnswers[idx] === item.answer) correct++; });
+            const pct = Math.round((correct / currentQuiz.questions.length) * 100);
+            resultBanner = `
+                <div class="quiz-result-box" id="quiz-result-box">
+                    <div>
+                        <strong style="font-family:var(--font-display); font-size:19px;">Kết quả: ${correct} / ${currentQuiz.questions.length} câu đúng (${pct}%)</strong>
+                        <div style="font-size:13px; color:#b3bcb2; margin-top:2px;">Xem giải thích bên dưới từng câu và bấm "+ Lưu vào kho" ở các câu sai để ôn Flashcard.</div>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><button class="btn-soft" onclick="retryQuiz()">↺ Làm lại</button><button class="btn-soft" onclick="copyNotebookPrompt(this)">📋 Copy Prompt 20 câu</button><button class="btn-sage" onclick="openImportQuizModal()">📥 Nạp đề 20 câu mới</button></div>
+                </div>
+            `;
+        }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const totalQ = String(currentQuiz.questions.length).padStart(2, '0');
+
+        const questionsHtml = currentQuiz.questions.map((item, qIdx) => {
+            const picked = userAnswers[qIdx];
+            const isWrong = quizSubmitted && picked !== item.answer;
+            const numStr = String(qIdx + 1).padStart(2, '0');
+
+            const optsHtml = item.options.map((optText, oIdx) => {
+                let cls = 'opt-row' + (quizSubmitted ? ' locked' : '');
+                if (!quizSubmitted && picked === oIdx) cls += ' selected';
+                if (quizSubmitted) {
+                    if (oIdx === item.answer) cls += ' opt-correct';
+                    else if (picked === oIdx && picked !== item.answer) cls += ' opt-wrong';
+                }
+                return `
+                    <div class="${cls}" role="button" tabindex="0" onclick="pickOption(${qIdx}, ${oIdx})">
+                        <div class="opt-main">
+                            <span class="opt-letter">${letters[oIdx] || oIdx + 1}</span>
+                            <span class="opt-content">${escapeHtml(optText)}</span>
+                        </div>
+                        <button type="button" class="opt-speak-btn" title="Nghe đáp án" onclick="speakQuizOption(event, ${qIdx}, ${oIdx})">🔊</button>
+                    </div>
+                `;
+            }).join('');
+
+            const explainHtml = quizSubmitted ? `
+                <div class="q-explain">
+                    <div>
+                        <strong style="color:${isWrong ? 'var(--danger)' : 'var(--success)'}; margin-right:6px;">
+                            ${isWrong ? '✕ Chưa đúng' : '✓ Chính xác'}
+                        </strong>
+                        <span>${escapeHtml(item.explain || 'Đáp án đúng là ' + letters[item.answer])}</span>
+                    </div>
+                    <button class="btn-sage" style="padding:0.4rem 0.75rem; font-size:12px;" onclick="saveQuestionToVault('${currentQuiz.id}', ${qIdx}, this)">+ Lưu vào kho</button>
+                </div>
+            ` : '';
+
+            return `
+                <article class="q-card">
+                    <div class="q-card-header">
+                        <span class="q-num-badge">CÂU ${numStr} / ${totalQ}</span>
+                        <button class="btn-ghost" onclick="speakQuizQuestion(${qIdx})">🔊 Nghe câu hỏi</button>
+                    </div>
+                    <div class="q-stem">${escapeHtml(item.q)}</div>
+                    <div class="opt-list">${optsHtml}</div>
+                    ${explainHtml}
+                </article>
+            `;
+        }).join('');
+
+        const submitBar = !quizSubmitted ? `
+            <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+                <span style="font-size:13.5px; color:var(--ink-muted);">Đã trả lời: <strong style="color:var(--ink);">${Object.keys(userAnswers).length} / ${currentQuiz.questions.length}</strong> câu</span>
+                <button class="btn-primary" onclick="submitQuiz()" style="padding:0.78rem 1.65rem;">✓ Nộp bài &amp; Chấm điểm</button>
+            </div>
+        ` : '';
+
+        stage.innerHTML = `${questionsHtml}${submitBar}${resultBanner}`;
+    }
+
+    function selectQuiz(id) {
+        activeQuizId = id;
+        const saved = quizScores[id];
+        userAnswers = saved && saved.answers ? { ...saved.answers } : {};
+        quizSubmitted = !!saved;
+        renderQuizRoom();
+    }
+    function pickOption(qIdx, oIdx) { if (quizSubmitted) return; userAnswers[qIdx] = oIdx; renderQuizRoom(); }
+    function submitQuiz() {
+        const currentQuiz = getTrackQuizzes().find(q => q.id === activeQuizId);
+        if (!currentQuiz) return;
+        if (Object.keys(userAnswers).length < currentQuiz.questions.length) {
+            if (!confirm(`Bạn mới chọn ${Object.keys(userAnswers).length}/${currentQuiz.questions.length} câu. Vẫn nộp bài ngay?`)) return;
+        }
+        quizSubmitted = true; recordStudyActivity(); renderQuizRoom();
+        document.getElementById('quiz-stage').scrollIntoView({ behavior: 'smooth' });
+    }
+    function retryQuiz() { userAnswers = {}; quizSubmitted = false; renderQuizRoom(); }
+
+    function saveQuestionToVault(quizId, qIdx, btn) {
+        const qObj = [...customQuizzes, ...defaultQuizzes].find(q => q.id === quizId);
+        if (!qObj) return;
+        const item = qObj.questions[qIdx];
+        knowledgeCards.unshift({
+            id: 'k_' + Date.now(), track: activeTrack, title: item.q,
+            category: activeTrack === 'toeic' ? 'Ngữ pháp Part 5-6' : 'Tư vấn & Thông số xe',
+            date: new Date().toLocaleDateString('vi-VN'),
+            body: `Đáp án đúng: ${item.options[item.answer]}\n\nGiải thích: ${item.explain || ''}`
+        });
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        renderVault(); btn.textContent = '✓ Đã lưu'; btn.disabled = true;
+    }
+
+    function deleteCustomQuiz(id) {
+        if (!confirm('Xóa bộ đề trắc nghiệm này?')) return;
+        customQuizzes = customQuizzes.filter(q => q.id !== id);
+        localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
+        delete quizScores[id];
+        localStorage.setItem('english_quiz_scores_v1', JSON.stringify(quizScores));
+        if (activeQuizId === id) activeQuizId = null;
+        renderQuizRoom();
+    }
+
+    function copyNotebookPrompt(btn) {
+        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp trong sổ tay này, hãy trích xuất và tạo 10 câu hỏi trắc nghiệm (4 đáp án) kèm giải thích ngắn gọn bằng tiếng Việt. Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
+
+{
+  "title": "Tên ngắn gọn của bộ đề",
+  "questions": [
+    {
+      "q": "Nội dung câu hỏi tiếng Anh",
+      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+      "answer": 0,
+      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
+    }
+  ]
+}`;
+        navigator.clipboard.writeText(promptText);
+        const orig = btn.textContent; btn.textContent = '✓ Đã copy Prompt!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    }
+
+    function openImportQuizModal() {
+        document.getElementById('iq-track').value = activeTrack;
+        document.getElementById('iq-json').value = '';
+        document.getElementById('import-quiz-modal').classList.add('open');
+    }
+    function closeImportQuizModal() { document.getElementById('import-quiz-modal').classList.remove('open'); }
+
+    function saveImportedQuiz() {
+        const track = document.getElementById('iq-track').value;
+        let raw = document.getElementById('iq-json').value.trim();
+        if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
+        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        try {
+            const parsed = JSON.parse(raw);
+            if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error();
+            const cleanQuestions = parsed.questions.map(item => ({
+                q: String(item.q || item.question || ''),
+                options: Array.isArray(item.options) ? item.options.map(String) : [],
+                answer: typeof item.answer === 'number' ? item.answer : 0,
+                explain: String(item.explain || item.rationale || '')
+            })).filter(item => item.q && item.options.length >= 2);
+            if (cleanQuestions.length === 0) throw new Error();
+
+            const newQuiz = {
+                id: 'cq_' + Date.now(), track,
+                title: parsed.title || `Đề NotebookLM (${new Date().toLocaleDateString('vi-VN')})`,
+                source: 'NotebookLM JSON', date: new Date().toLocaleDateString('vi-VN'),
+                questions: cleanQuestions
+            };
+            customQuizzes.unshift(newQuiz);
+            localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
+            closeImportQuizModal();
+            if (track !== activeTrack) switchTrack(track);
+            activeQuizId = newQuiz.id; userAnswers = {}; quizSubmitted = false;
+            jumpToQuizRoom(); renderQuizRoom();
+        } catch (err) {
+            alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
+        }
+    }
+
+    // Track Switching
+    function switchTrack(track) {
+        activeTrack = track;
+        localStorage.setItem('english_active_track_v8', track);
+        document.getElementById('btn-track-toeic').classList.toggle('active-toeic', track === 'toeic');
+        document.getElementById('btn-track-speaking').classList.toggle('active-speaking', track === 'speaking');
+        document.getElementById('progress-fill').classList.toggle('speaking', track === 'speaking');
+
+        if (track === 'toeic') {
+            document.getElementById('dash-track-label').textContent = 'Tiến độ Luyện thi TOEIC';
+            document.getElementById('dash-track-desc').textContent = 'Tập trung giải đề, bắt từ khóa Nghe Part 1–4 và công thức ngữ pháp Part 5–6.';
+            document.getElementById('notes-track-label').textContent = 'Ghi chú 3 dòng mỗi tối — Luyện thi TOEIC';
+        } else {
+            document.getElementById('dash-track-label').textContent = 'Tiến độ Giao tiếp Showroom';
+            document.getElementById('dash-track-desc').textContent = 'Tập trung phản xạ nói tự nhiên, tư vấn thông số xe sang và hẹn lịch lái thử.';
+            document.getElementById('notes-track-label').textContent = 'Ghi chú 3 dòng mỗi tối — Giao tiếp Showroom';
+        }
+
+        notesEl.value = localStorage.getItem(`english_notes_${activeTrack}_v8`) || '';
+        populateVaultFilter(); renderRoadmap(); renderVault(); renderQuizRoom();
+    }
+
+    function calcTrackProgress(track) {
+        const allTasks = roadmaps[track].flatMap((w, idx) => [...w.tasks, ...((customTasks[track] && customTasks[track][idx]) || [])]);
+        const done = allTasks.filter(t => savedState[t.id]).length;
+        return { done, total: allTasks.length, pct: allTasks.length ? Math.round((done / allTasks.length) * 100) : 0 };
+    }
+
+    function updateProgress() {
+        const tProg = calcTrackProgress('toeic');
+        const sProg = calcTrackProgress('speaking');
+        document.getElementById('badge-track-toeic').textContent = `${tProg.pct}%`;
+        document.getElementById('badge-track-speaking').textContent = `${sProg.pct}%`;
+        const cur = activeTrack === 'toeic' ? tProg : sProg;
+        document.getElementById('progress-percent').textContent = `${cur.pct}%`;
+        document.getElementById('progress-count').textContent = `${cur.done}/${cur.total}`;
+        document.getElementById('progress-fill').style.width = `${cur.pct}%`;
+        const statusText = document.getElementById('status-text');
+        if (cur.pct === 0) statusText.textContent = "Sẵn sàng bắt đầu";
+        else if (cur.pct < 50) statusText.textContent = "Đang vào guồng";
+        else if (cur.pct < 100) statusText.textContent = "Sắp về đích rồi";
+        else statusText.textContent = "Hoàn thành xuất sắc";
+    }
+
+    function switchTab(tabName, btn) {
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    function renderRoadmap() {
+        const container = document.getElementById('weeks-container');
+        container.innerHTML = '';
+        roadmaps[activeTrack].forEach((weekObj, wIndex) => {
+            const extra = (customTasks[activeTrack] && customTasks[activeTrack][wIndex]) || [];
+            const combinedTasks = [...weekObj.tasks, ...extra];
+            const weekCompleted = combinedTasks.filter(t => savedState[t.id]).length;
+            const sec = document.createElement('section');
+            sec.className = 'week-card';
+
+            let tasksHtml = combinedTasks.map(task => {
+                const isChecked = !!savedState[task.id];
+                const isCustom = task.id.startsWith('ct_');
+                return `
+                    <div class="task-item ${activeTrack === 'speaking' ? 'speaking-task' : ''} ${isChecked ? 'completed' : ''}">
+                        <input type="checkbox" id="${task.id}" ${isChecked ? 'checked' : ''} onchange="toggleTask('${task.id}')">
+                        <label class="task-text" for="${task.id}">
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-desc">${task.desc}</div>
+                        </label>
+                        ${isCustom ? `<button class="btn-ghost" onclick="deleteCustomTask(${wIndex}, '${task.id}')">✕</button>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            sec.innerHTML = `
+                <div class="week-header">
+                    <div>
+                        <span class="week-tag ${activeTrack === 'speaking' ? 'speaking' : ''}">${weekObj.tag} • ${weekCompleted}/${combinedTasks.length} xong</span>
+                        <div class="week-name">${weekObj.week}</div>
+                        <div class="week-goal">Mục tiêu: ${weekObj.goal}</div>
+                    </div>
+                    <button class="btn-soft" onclick="openTaskModal(${wIndex})">+ Thêm việc</button>
+                </div>
+                <div class="task-list">${tasksHtml}</div>
+            `;
+            container.appendChild(sec);
+        });
+        updateProgress();
+    }
+
+    function toggleTask(id) {
+        savedState[id] = !savedState[id];
+        localStorage.setItem('english_roadmap_v8', JSON.stringify(savedState));
+        if (savedState[id]) recordStudyActivity();
+        renderRoadmap();
+    }
+
+    function openTaskModal(weekIndex) {
+        document.getElementById('t-input-week').value = weekIndex;
+        document.getElementById('t-input-title').value = '';
+        document.getElementById('t-input-desc').value = '';
+        document.getElementById('task-modal').classList.add('open');
+    }
+    function closeTaskModal() { document.getElementById('task-modal').classList.remove('open'); }
+    function saveCustomTask() {
+        const wIdx = parseInt(document.getElementById('t-input-week').value);
+        const title = document.getElementById('t-input-title').value.trim();
+        const desc = document.getElementById('t-input-desc').value.trim() || "Nhiệm vụ bổ sung cá nhân";
+        if (!title) return alert("Vui lòng nhập tên nhiệm vụ!");
+        if (!customTasks[activeTrack][wIdx]) customTasks[activeTrack][wIdx] = [];
+        customTasks[activeTrack][wIdx].push({ id: 'ct_' + Date.now(), title, desc });
+        localStorage.setItem('english_custom_tasks_v8', JSON.stringify(customTasks));
+        closeTaskModal(); renderRoadmap();
+    }
+    function deleteCustomTask(wIdx, taskId) {
+        if (!confirm("Xóa nhiệm vụ bổ sung này?")) return;
+        customTasks[activeTrack][wIdx] = customTasks[activeTrack][wIdx].filter(t => t.id !== taskId);
+        delete savedState[taskId];
+        localStorage.setItem('english_custom_tasks_v8', JSON.stringify(customTasks));
+        localStorage.setItem('english_roadmap_v8', JSON.stringify(savedState));
+        renderRoadmap();
+    }
+
+    // Vault
+    function populateVaultFilter() {
+        document.getElementById('filter-category').innerHTML =
+            `<option value="ALL">Tất cả chủ đề</option>` +
+            trackCategories[activeTrack].map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+    function populateKnowledgeCatOptions() {
+        const tr = document.getElementById('k-input-track').value;
+        document.getElementById('k-input-cat').innerHTML = trackCategories[tr].map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+    function getTrackCards() { return knowledgeCards.filter(c => (c.track || 'toeic') === activeTrack); }
+
+    function renderVault() {
+        const listEl = document.getElementById('knowledge-list');
+        const query = document.getElementById('search-vault').value.toLowerCase();
+        const catFilter = document.getElementById('filter-category').value;
+        const trackCards = getTrackCards();
+        document.getElementById('vault-count').textContent = trackCards.length;
+
+        const filtered = trackCards.filter(card =>
+            (catFilter === 'ALL' || card.category === catFilter) &&
+            (card.title.toLowerCase().includes(query) || card.body.toLowerCase().includes(query))
+        );
+        if (filtered.length === 0) {
+            listEl.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:3rem 1.5rem; color:var(--ink-muted);">Chưa có thẻ kiến thức nào khớp bộ lọc.</div>`;
+            return;
+        }
+        listEl.innerHTML = filtered.map(card => `
+            <article class="k-card">
+                <div class="k-meta">
+                    <span class="badge-soft ${card.track === 'speaking' ? 'speaking' : ''}">${escapeHtml(card.category)}</span>
+                    <div style="display:flex; gap:0.35rem;">
+                        ${shouldHideAudio(card) ? "" : `<button class="btn-ghost" onclick="speakCard('${card.id}')">🔊</button>`}
+                        <button class="btn-ghost" onclick="copyCard('${card.id}', this)">Copy</button>
+                        <button class="btn-ghost" onclick="deleteKnowledgeCard('${card.id}')">✕</button>
+                    </div>
+                </div>
+                <div class="k-title">${escapeHtml(card.title)}</div>
+                <div class="k-body">${escapeHtml(card.body)}</div>
+                <div class="k-foot"><span>${card.track === 'speaking' ? 'Showroom' : 'TOEIC'}</span><span>${card.date}</span></div>
+            </article>
+        `).join('');
+    }
+    function speakCard(id) { const card = knowledgeCards.find(c => c.id === id); if (card && !shouldHideAudio(card)) speakText(extractEnglishForSpeech(card.body)); }
+    function copyCard(id, btn) {
+        const card = knowledgeCards.find(c => c.id === id); if (!card) return;
+        navigator.clipboard.writeText(`${card.title}\n\n${card.body}`);
+        btn.textContent = "Đã chép"; setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+    }
+    function openKnowledgeModal() {
+        document.getElementById('k-input-track').value = activeTrack;
+        populateKnowledgeCatOptions();
+        document.getElementById('k-input-title').value = '';
+        document.getElementById('k-input-body').value = '';
+        document.getElementById('knowledge-modal').classList.add('open');
+    }
+    function closeKnowledgeModal() { document.getElementById('knowledge-modal').classList.remove('open'); }
+    function saveKnowledgeCard() {
+        const track = document.getElementById('k-input-track').value;
+        const title = document.getElementById('k-input-title').value.trim();
+        const category = document.getElementById('k-input-cat').value;
+        const body = document.getElementById('k-input-body').value.trim();
+        if (!title || !body) return alert("Vui lòng nhập đầy đủ tiêu đề và nội dung!");
+        knowledgeCards.unshift({ id: 'k_' + Date.now(), track, title, category, date: new Date().toLocaleDateString('vi-VN'), body });
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        recordStudyActivity(); closeKnowledgeModal(); renderVault();
+    }
+    function deleteKnowledgeCard(id) {
+        if (!confirm("Xóa thẻ kiến thức này?")) return;
+        knowledgeCards = knowledgeCards.filter(c => c.id !== id);
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        renderVault();
+    }
+
+    // Flashcard
+    let fcIndex = 0, fcRevealed = false, fcDeck = [];
+    function openFlashcardModal() {
+        fcDeck = getTrackCards();
+        if (fcDeck.length === 0) return alert("Không gian hiện tại chưa có thẻ nào để ôn Flashcard!");
+        fcIndex = 0; fcRevealed = false;
+        document.getElementById('fc-modal-title').textContent = activeTrack === 'toeic' ? '⚡ Flashcard TOEIC' : '⚡ Flashcard Giao tiếp';
+        renderFlashcard();
+        document.getElementById('flashcard-modal').classList.add('open');
+    }
+    function closeFlashcardModal() { document.getElementById('flashcard-modal').classList.remove('open'); }
+    function renderFlashcard() {
+        const card = fcDeck[fcIndex];
+        document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+        const box = document.getElementById('fc-box');
+        const front = document.getElementById('fc-front');
+        const back = document.getElementById('fc-back');
+        const hint = document.getElementById('fc-hint');
+        front.textContent = card.title; back.textContent = card.body;
+        const fcSpeakBtn = document.getElementById("fc-speak-btn"); if (fcSpeakBtn) fcSpeakBtn.style.display = shouldHideAudio(card) ? "none" : "inline-flex";
+        if (fcRevealed) {
+            box.classList.add('revealed'); hint.textContent = `Mặt sau • ${card.category} (Bấm để ẩn)`;
+            front.style.display = 'none'; back.style.display = 'block';
+        } else {
+            box.classList.remove('revealed'); hint.textContent = `Mặt trước • ${card.category} (Bấm để lật)`;
+            front.style.display = 'block'; back.style.display = 'none';
+        }
+    }
+    function flipFlashcard() { fcRevealed = !fcRevealed; renderFlashcard(); }
+    function nextFlashcard() { fcIndex = (fcIndex + 1) % fcDeck.length; fcRevealed = false; renderFlashcard(); }
+    function prevFlashcard() { fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length; fcRevealed = false; renderFlashcard(); }
+    function speakCurrentFlashcard() { if (fcDeck[fcIndex] && !shouldHideAudio(fcDeck[fcIndex])) speakText(extractEnglishForSpeech(fcDeck[fcIndex].body)); }
+
+    // Mock Tests
+    const defaultMocks = [
+        { id: "m1", region: "OFFICIAL", badge: "Chính thống ETS", title: "ETS Official — TOEIC Sample Tests", url: "https://www.ets.org/toeic/test-takers/prepare.html", desc: "Trang chuẩn bị thi chính thức từ đơn vị ra đề ETS. Có file PDF đề mẫu và Examinee Handbook chuẩn cho cả 4 kỹ năng.", tags: ["Chuẩn Format", "PDF Sample", "4 Kỹ năng"] },
+        { id: "m2", region: "VN", badge: "Việt Nam • 2026", title: "Parroto — Bộ Đề Thi Thử TOEIC 2026", url: "https://parroto.app/vi/exams/toeic", desc: "Cập nhật bộ đề TOEIC 2026, 2024, 2023 miễn phí chuẩn 200 câu / 120 phút. Chấm thang 10–990 và giải thích tiếng Việt.", tags: ["Miễn phí", "Đề 2026", "Giải thích chi tiết"] },
+        { id: "m3", region: "VN", badge: "Việt Nam • Phổ biến", title: "Study4 — Luyện Đề TOEIC & Chấm Điểm", url: "https://study4.com/tests/", desc: "Nền tảng luyện thi TOEIC hàng đầu Việt Nam. Hỗ trợ chọn làm Full Test hoặc tách riêng từng Part và thống kê điểm yếu.", tags: ["Luyện theo Part", "Thống kê lỗi sai", "ETS Format"] },
+        { id: "m4", region: "VN", badge: "Hỗ trợ Tiếng Việt", title: "Corodomo — Full Mock Test TOEIC 200 Câu", url: "https://corodomo.com/en/toeic", desc: "Hơn 20 đề Full Test mô phỏng phòng thi thật (audio chạy liên tục, đủ 4 giọng Mỹ-Anh-Úc-Canada), quy đổi CEFR.", tags: ["20+ Full Test", "4 Giọng đọc", "CEFR"] },
+        { id: "m5", region: "VN", badge: "Việt Nam", title: "Anh ngữ Ms Hoa — Test Đầu Vào & Mini Test", url: "https://www.anhngumshoa.com/test-toeic-online.html", desc: "Cung cấp bài kiểm tra trình độ đầu vào, Mini Test rút gọn và Full Test miễn phí đánh giá nhanh mức điểm hiện tại.", tags: ["Mini Test", "Test đầu vào", "Miễn phí"] },
+        { id: "m6", region: "INTL", badge: "Quốc tế • 2026", title: "TOEIC Exam Store — Đề Mới Hằng Tháng", url: "https://toeicexamstore.com/en/tests", desc: "Cập nhật 2 bộ đề mới mỗi tháng chuẩn 2026. Có sẵn 6 bài Full Test 200 câu miễn phí và bài kiểm tra trình độ nhanh 15 phút.", tags: ["Test nhanh 15p", "6 Full Test Free", "Cập nhật 2026"] },
+        { id: "m7", region: "INTL", badge: "Quốc tế", title: "Exam English — Luyện Theo Từng Kỹ Năng", url: "https://www.examenglish.com/TOEIC/index.php", desc: "Trang luyện thi quốc tế lâu năm, tách rõ bài tập Listening, Reading, Speaking & Writing kèm audio script.", tags: ["Có Audio Script", "Tách kỹ năng", "Không cần Login"] },
+        { id: "m8", region: "INTL", badge: "Quốc tế", title: "TestDEN — Bài Thi Thử Rút Gọn 30 Phút", url: "https://www.testden.com/challenge/free-toeic.asp", desc: "3 bài thi thử rút gọn 30 phút có đồng hồ đếm ngược, tích hợp đầy đủ các dạng câu hỏi Nghe - Đọc.", tags: ["30 Phút", "Bấm giờ thật", "3 Đề Free"] },
+        { id: "m9", region: "INTL", badge: "Quốc tế", title: "4Tests — Thi Thử Nhanh Không Cần Tài Khoản", url: "https://www.4tests.com/toeic", desc: "Vào làm bài trực tiếp không cần đăng ký, cho phép tự chọn phần muốn luyện và xem giải thích đáp án.", tags: ["Không đăng ký", "Có giải thích", "Nhanh gọn"] }
+    ];
+
+    let customMocks = JSON.parse(localStorage.getItem('english_custom_mocks_v1')) || [];
+    let mockVisits = JSON.parse(localStorage.getItem('english_mock_visits_v1')) || {};
+    let scoreLogs = JSON.parse(localStorage.getItem('english_score_logs_v1')) || [];
+    let activeMockFilter = 'ALL';
+
+    function formatDateTimeNow() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} • ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+    }
+    function markMockVisited(id) {
+        const prev = mockVisits[id] ? mockVisits[id].count : 0;
+        mockVisits[id] = { count: prev + 1, lastVisited: formatDateTimeNow() };
+        localStorage.setItem('english_mock_visits_v1', JSON.stringify(mockVisits));
+        recordStudyActivity(); renderMocks();
+    }
+    function clearMockVisit(id) {
+        delete mockVisits[id];
+        localStorage.setItem('english_mock_visits_v1', JSON.stringify(mockVisits));
+        renderMocks();
+    }
+    function renderMocks() {
+        const container = document.getElementById('mock-list');
+        const filtered = [...customMocks, ...defaultMocks].filter(m => activeMockFilter === 'ALL' || m.region === activeMockFilter);
+        container.innerHTML = filtered.map(m => {
+            const badgeCls = m.region === 'OFFICIAL' ? 'dark' : '';
+            const isCustom = m.id.startsWith('cm_');
+            const visitInfo = mockVisits[m.id];
+            const visitedHtml = visitInfo ? `
+                <div style="display:flex; align-items:center; gap:0.35rem;">
+                    <span class="badge-soft success">✓ Đã vào: ${visitInfo.lastVisited}${visitInfo.count > 1 ? ` (${visitInfo.count} lần)` : ''}</span>
+                    <button class="btn-ghost" style="padding:0.2rem 0.45rem;" onclick="clearMockVisit('${m.id}')">↺</button>
+                </div>
+            ` : '';
+            return `
+                <article class="mock-card ${visitInfo ? 'visited' : ''}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.65rem;">
+                            <span class="badge-soft ${badgeCls}">${m.badge}</span>
+                            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+                                ${visitedHtml}
+                                ${isCustom ? `<button class="btn-ghost" onclick="deleteCustomMock('${m.id}')">✕</button>` : ''}
+                            </div>
+                        </div>
+                        <div class="k-title" style="margin-bottom:0.4rem;">${escapeHtml(m.title)}</div>
+                        <p style="font-size:13px; color:var(--ink-muted); margin-bottom:0.75rem;">${escapeHtml(m.desc)}</p>
+                        <div class="mock-tags">${(m.tags || []).map(t => `<span class="mock-tag">${escapeHtml(t)}</span>`).join('')}</div>
+                    </div>
+                    <div class="mock-actions">
+                        <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:52%;">${escapeHtml(m.url.replace(/^https?:\/\//, ''))}</span>
+                        <a class="btn-link btn-primary" href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" onclick="markMockVisited('${m.id}')" style="padding:0.5rem 1rem;">${visitInfo ? 'Vào lại ↗' : 'Vào thi thử ↗'}</a>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+    function filterMocks(region, btn) {
+        activeMockFilter = region;
+        document.querySelectorAll('#mock-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); renderMocks();
+    }
+    function openMockModal() {
+        document.getElementById('m-input-title').value = '';
+        document.getElementById('m-input-url').value = '';
+        document.getElementById('m-input-desc').value = '';
+        document.getElementById('mock-modal').classList.add('open');
+    }
+    function closeMockModal() { document.getElementById('mock-modal').classList.remove('open'); }
+    function saveCustomMock() {
+        const title = document.getElementById('m-input-title').value.trim();
+        let url = document.getElementById('m-input-url').value.trim();
+        const region = document.getElementById('m-input-region').value;
+        const desc = document.getElementById('m-input-desc').value.trim() || "Nguồn luyện đề TOEIC cá nhân";
+        if (!title || !url) return alert("Vui lòng nhập tên đề và đường dẫn URL!");
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        const badge = region === 'OFFICIAL' ? 'Chính thống' : (region === 'VN' ? 'Việt Nam • Cá nhân' : 'Quốc tế • Cá nhân');
+        customMocks.unshift({ id: 'cm_' + Date.now(), region, badge, title, url, desc, tags: ["Nguồn cá nhân"] });
+        localStorage.setItem('english_custom_mocks_v1', JSON.stringify(customMocks));
+        closeMockModal(); renderMocks();
+    }
+    function deleteCustomMock(id) {
+        if (!confirm("Xóa nguồn đề này?")) return;
+        customMocks = customMocks.filter(m => m.id !== id);
+        delete mockVisits[id];
+        localStorage.setItem('english_custom_mocks_v1', JSON.stringify(customMocks));
+        localStorage.setItem('english_mock_visits_v1', JSON.stringify(mockVisits));
+        renderMocks();
+    }
+
+    // Score Logs
+    function renderScores() {
+        const listEl = document.getElementById('score-list');
+        const bestEl = document.getElementById('stat-best-score');
+        if (scoreLogs.length === 0) {
+            bestEl.textContent = '--';
+            listEl.innerHTML = `<div style="font-size:13px; color:var(--ink-muted); padding:0.5rem 0;">Chưa có lịch sử điểm. Hãy chọn 1 bài thi ở trên rồi ghi lại kết quả của bạn nhé!</div>`;
+            return;
+        }
+        bestEl.textContent = `${Math.max(...scoreLogs.map(s => s.total))}/990`;
+        listEl.innerHTML = scoreLogs.map(s => `
+            <div class="score-row">
+                <div><strong>${escapeHtml(s.name)}</strong> <span style="font-size:12px; color:var(--ink-muted);">(${s.date})</span></div>
+                <div style="display:flex; align-items:center; gap:0.85rem;">
+                    <span style="font-family:var(--font-mono); font-size:12px;">L: ${s.listen} • R: ${s.read}</span>
+                    <span class="score-total">${s.total}/990</span>
+                    <button class="btn-ghost" onclick="deleteScoreLog('${s.id}')">✕</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    function addScoreLog() {
+        const name = document.getElementById('score-name').value.trim() || "Bài thi thử TOEIC";
+        const listen = parseInt(document.getElementById('score-listen').value) || 0;
+        const read = parseInt(document.getElementById('score-read').value) || 0;
+        if (listen <= 0 && read <= 0) return alert("Vui lòng nhập điểm Nghe hoặc Đọc!");
+        scoreLogs.unshift({
+            id: 'sc_' + Date.now(), name,
+            listen: Math.min(495, Math.max(0, listen)), read: Math.min(495, Math.max(0, read)),
+            total: Math.min(495, Math.max(0, listen)) + Math.min(495, Math.max(0, read)),
+            date: new Date().toLocaleDateString('vi-VN')
+        });
+        localStorage.setItem('english_score_logs_v1', JSON.stringify(scoreLogs));
+        recordStudyActivity();
+        document.getElementById('score-name').value = '';
+        document.getElementById('score-listen').value = '';
+        document.getElementById('score-read').value = '';
+        renderScores();
+    }
+    function deleteScoreLog(id) {
+        scoreLogs = scoreLogs.filter(s => s.id !== id);
+        localStorage.setItem('english_score_logs_v1', JSON.stringify(scoreLogs));
+        renderScores();
+    }
+
+    // 12 Tenses
+    const tensesData = [
+        { name: "Present Simple", vi: "Hiện tại đơn", group: "PRESENT", toeic: true, formula: "(+) S + V(s/es)\n(-) S + do/does + not + V\n(?) Do/Does + S + V?", signal: "always, usually, often, every day, regularly, on Mondays", example: "Our showroom opens at 8 AM every morning." },
+        { name: "Present Continuous", vi: "Hiện tại tiếp diễn", group: "PRESENT", toeic: true, formula: "(+) S + am/is/are + V-ing\n(-) S + am/is/are + not + V-ing\n(?) Am/Is/Are + S + V-ing?", signal: "now, right now, at the moment, currently, Look!", example: "We are currently preparing your vehicle for delivery." },
+        { name: "Present Perfect", vi: "Hiện tại hoàn thành", group: "PRESENT", toeic: true, formula: "(+) S + have/has + V3/ed\n(-) S + have/has + not + V3/ed\n(?) Have/Has + S + V3/ed?", signal: "since, for, already, yet, recently, lately, over the past 5 years", example: "I have sent the detailed quotation to your email." },
+        { name: "Present Perfect Continuous", vi: "Hiện tại hoàn thành tiếp diễn", group: "PRESENT", toeic: false, formula: "(+) S + have/has + been + V-ing\n(-) S + have/has + not + been + V-ing\n(?) Have/Has + S + been + V-ing?", signal: "all day, for hours, since morning", example: "He has been working as a sales consultant for three years." },
+        { name: "Past Simple", vi: "Quá khứ đơn", group: "PAST", toeic: true, formula: "(+) S + V2/ed\n(-) S + did + not + V\n(?) Did + S + V?", signal: "yesterday, last week/month, ... ago, in 2024", example: "The client signed the contract yesterday afternoon." },
+        { name: "Past Continuous", vi: "Quá khứ tiếp diễn", group: "PAST", toeic: true, formula: "(+) S + was/were + V-ing\n(-) S + was/were + not + V-ing\n(?) Was/Were + S + V-ing?", signal: "at 9 PM yesterday, while, when", example: "I was reviewing the specifications when the customer called." },
+        { name: "Past Perfect", vi: "Quá khứ hoàn thành", group: "PAST", toeic: true, formula: "(+) S + had + V3/ed\n(-) S + had + not + V3/ed\n(?) Had + S + V3/ed?", signal: "before, after, by the time + Quá khứ đơn", example: "We had inspected the car thoroughly before the client arrived." },
+        { name: "Past Perfect Continuous", vi: "Quá khứ hoàn thành tiếp diễn", group: "PAST", toeic: false, formula: "(+) S + had + been + V-ing\n(-) S + had + not + been + V-ing\n(?) Had + S + been + V-ing?", signal: "for + khoảng thời gian + before + Quá khứ đơn", example: "They had been waiting for twenty minutes before the test drive started." },
+        { name: "Future Simple", vi: "Tương lai đơn", group: "FUTURE", toeic: true, formula: "(+) S + will + V\n(-) S + will not (won't) + V\n(?) Will + S + V?", signal: "tomorrow, next week, soon, in the future, I think/promise", example: "I will confirm your test drive appointment shortly." },
+        { name: "Future Continuous", vi: "Tương lai tiếp diễn", group: "FUTURE", toeic: false, formula: "(+) S + will + be + V-ing\n(-) S + will not + be + V-ing\n(?) Will + S + be + V-ing?", signal: "at this time tomorrow, at 10 AM next Monday", example: "At 10 AM tomorrow, I will be presenting the new sedan model." },
+        { name: "Future Perfect", vi: "Tương lai hoàn thành", group: "FUTURE", toeic: true, formula: "(+) S + will + have + V3/ed\n(-) S + will not + have + V3/ed\n(?) Will + S + have + V3/ed?", signal: "by + mốc tương lai (by next Friday, by the end of this month)", example: "By the end of this month, we will have completed all deliveries." },
+        { name: "Future Perfect Continuous", vi: "Tương lai hoàn thành tiếp diễn", group: "FUTURE", toeic: false, formula: "(+) S + will + have + been + V-ing\n(-) S + will not + have + been + V-ing\n(?) Will + S + have + been + V-ing?", signal: "by next year + for + khoảng thời gian", example: "By next December, I will have been studying English for a full year." }
+    ];
+
+    let activeTenseFilter = 'ALL';
+    function renderTenses() {
+        const container = document.getElementById('ref-tenses-view');
+        const list = tensesData.filter(t => activeTenseFilter === 'ALL' ? true : (activeTenseFilter === 'TOEIC' ? t.toeic : t.group === activeTenseFilter));
+        container.innerHTML = list.map(t => `
+            <article class="k-card">
+                <div class="k-meta">
+                    <div>
+                        <div class="k-title">${t.name}</div>
+                        <div style="font-size:12.5px; color:var(--ink-muted);">${t.vi}</div>
+                    </div>
+                    ${t.toeic ? '<span class="badge-soft">★ TOEIC hay ra</span>' : ''}
+                </div>
+                <div class="formula-box">${t.formula.replace(/\n/g, '<br>')}</div>
+                <div style="font-size:13px; color:var(--ink-muted);"><strong style="color:var(--ink);">Dấu hiệu:</strong> ${t.signal}</div>
+                <div class="example-row">
+                    <span><em>"${t.example}"</em></span>
+                    <button class="btn-soft" style="padding:0.3rem 0.65rem; flex-shrink:0;" onclick="speakText('${t.example.replace(/'/g, "\\'")}')">🔊 Nghe</button>
+                </div>
+            </article>
+        `).join('');
+    }
+    function filterTenses(filter, btn) {
+        activeTenseFilter = filter;
+        document.querySelectorAll('#tense-filters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active'); renderTenses();
+    }
+    function switchRefView(view, btn) {
+        document.getElementById('sub-tenses-btn').classList.remove('active');
+        document.getElementById('sub-wf-btn').classList.remove('active');
+        btn.classList.add('active');
+        document.getElementById('ref-tenses-view').style.display = view === 'tenses' ? 'grid' : 'none';
+        document.getElementById('tense-filters').style.display = view === 'tenses' ? 'flex' : 'none';
+        document.getElementById('ref-wf-view').style.display = view === 'wordforms' ? 'block' : 'none';
+    }
+
+    function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+
+    // Notes
+    const notesEl = document.getElementById('quick-notes');
+    notesEl.addEventListener('input', () => {
+        localStorage.setItem(`english_notes_${activeTrack}_v8`, notesEl.value);
+        const indicator = document.getElementById('save-indicator');
+        indicator.textContent = 'Đang lưu...';
+        setTimeout(() => { indicator.textContent = 'Đã tự động lưu'; }, 600);
+    });
+
+    function resetCurrentTrackProgress() {
+        const label = activeTrack === 'toeic' ? 'Luyện thi TOEIC' : 'Giao tiếp Showroom';
+        if (!confirm(`Đặt lại toàn bộ dấu tick tiến độ của không gian "${label}"?`)) return;
+        const allIds = roadmaps[activeTrack].flatMap((w, idx) => [...w.tasks, ...((customTasks[activeTrack] && customTasks[activeTrack][idx]) || [])]).map(t => t.id);
+        allIds.forEach(id => delete savedState[id]);
+        localStorage.setItem('english_roadmap_v8', JSON.stringify(savedState));
+        renderRoadmap();
+    }
+
+    // Backup & Restore
+    function exportBackup() {
+        const backupData = {
+            version: 13, exportedAt: new Date().toISOString(),
+            savedState, customTasks, knowledgeCards, customQuizzes, quizScores, customMocks, mockVisits, scoreLogs, streakData, pomoSessions,
+            notesToeic: localStorage.getItem('english_notes_toeic_v8') || '',
+            notesSpeaking: localStorage.getItem('english_notes_speaking_v8') || ''
+        };
+        const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `english-mastery-v13-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = JSON.parse(e.target.result);
+                if (data.savedState) { savedState = data.savedState; localStorage.setItem('english_roadmap_v8', JSON.stringify(savedState)); }
+                if (data.customTasks && data.customTasks.toeic) { customTasks = data.customTasks; localStorage.setItem('english_custom_tasks_v8', JSON.stringify(customTasks)); }
+                if (data.knowledgeCards) { knowledgeCards = data.knowledgeCards; localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards)); }
+                if (data.customQuizzes) { customQuizzes = data.customQuizzes; localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes)); }
+                if (data.quizScores) { quizScores = data.quizScores; localStorage.setItem('english_quiz_scores_v1', JSON.stringify(quizScores)); activeQuizId = null; }
+                if (data.customMocks) { customMocks = data.customMocks; localStorage.setItem('english_custom_mocks_v1', JSON.stringify(customMocks)); }
+                if (data.mockVisits) { mockVisits = data.mockVisits; localStorage.setItem('english_mock_visits_v1', JSON.stringify(mockVisits)); }
+                if (data.scoreLogs) { scoreLogs = data.scoreLogs; localStorage.setItem('english_score_logs_v1', JSON.stringify(scoreLogs)); }
+                if (data.streakData) { streakData = data.streakData; localStorage.setItem('english_streak_v1', JSON.stringify(streakData)); }
+                if (typeof data.pomoSessions === 'number') {
+                    pomoSessions = data.pomoSessions; localStorage.setItem('english_pomo_count_v1', pomoSessions);
+                    document.getElementById('stat-pomo').textContent = pomoSessions;
+                }
+                if (typeof data.notesToeic === 'string') localStorage.setItem('english_notes_toeic_v8', data.notesToeic);
+                if (typeof data.notesSpeaking === 'string') localStorage.setItem('english_notes_speaking_v8', data.notesSpeaking);
+                switchTrack(activeTrack); renderMocks(); renderScores(); renderStreak();
+                alert("Khôi phục dữ liệu thành công!");
+            } catch (err) { alert("File sao lưu không hợp lệ!"); }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    // Pomodoro
+    let totalDuration = 25 * 60, timeLeft = 25 * 60, timerId = null, isRunning = false;
+    function updateTimerUI() {
+        const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const secs = (timeLeft % 60).toString().padStart(2, '0');
+        document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+    }
+    function setPreset(minutes, btn) {
+        clearInterval(timerId); isRunning = false;
+        document.getElementById('start-btn').textContent = '▶ Bắt đầu';
+        document.querySelectorAll('.p-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        totalDuration = minutes * 60; timeLeft = totalDuration;
+        document.getElementById('timer-label').textContent = minutes === 5 ? 'Nghỉ giải lao' : 'Tập trung';
+        updateTimerUI();
+    }
+    function toggleTimer() {
+        const btn = document.getElementById('start-btn');
+        if (isRunning) {
+            clearInterval(timerId); btn.textContent = '▶ Tiếp tục'; isRunning = false;
+        } else {
+            isRunning = true; btn.textContent = '❚❚ Tạm dừng';
+            timerId = setInterval(() => {
+                if (timeLeft > 0) { timeLeft--; updateTimerUI(); }
+                else {
+                    clearInterval(timerId); isRunning = false; btn.textContent = '▶ Bắt đầu';
+                    if (totalDuration >= 15 * 60) {
+                        pomoSessions++; localStorage.setItem('english_pomo_count_v1', pomoSessions);
+                        document.getElementById('stat-pomo').textContent = pomoSessions;
+                        recordStudyActivity();
+                    }
+                    alert('Hoàn thành phiên tập trung! Hãy đánh dấu nhiệm vụ hoặc nạp kiến thức mới.');
+                    resetTimer();
+                }
+            }, 1000);
+        }
+    }
+    function resetTimer() {
+        clearInterval(timerId); isRunning = false; timeLeft = totalDuration;
+        document.getElementById('start-btn').textContent = '▶ Bắt đầu'; updateTimerUI();
+    }    // === V18: SEPARATE MISTAKE LOG (SORTED BY TIME & PART) ===
+    let vaultSubTab = 'knowledge';
+    let activeMistakePart = 'ALL';
+
+    const mistakePartsByTrack = {
+        toeic: ["Part 1", "Part 2", "Part 3", "Part 4", "Part 5", "Part 6", "Part 7", "Khác"],
+        speaking: ["Chào đón & Small Talk", "Tư vấn & Thông số xe", "Báo giá & Đặt lịch", "Email & Khiếu nại", "Tình huống khác"]
+    };
+
+    function detectQuestionPart(track, quizTitle, item) {
+        if (item && item.part) return String(item.part).trim();
+        const combined = `${quizTitle || ''} ${(item && item.q) || ''}`;
+        if (track === 'toeic') {
+            const m = combined.match(/part\s*([1-7])/i);
+            if (m) return `Part ${m[1]}`;
+            if (item && /_{2,}/.test(item.q || '')) return 'Part 5';
+            return 'Khác';
+        }
+        if (/chào|welcome|small talk|looking around/i.test(combined)) return 'Chào đón & Small Talk';
+        if (/báo giá|lái thử|test drive|lịch hẹn|appointment|price|promotion/i.test(combined)) return 'Báo giá & Đặt lịch';
+        if (/email|khiếu nại|xin lỗi|apologize|complaint/i.test(combined)) return 'Email & Khiếu nại';
+        return 'Tư vấn & Thông số xe';
+    }
+
+    function formatTsLabel(ts) {
+        const d = new Date(ts);
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} • ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    }
+
+    // Auto-migrate previously saved wrong questions into Mistake Log
+    if (!localStorage.getItem('english_migrated_v18')) {
+        let changed = false;
+        knowledgeCards.forEach(c => {
+            if (!c.isMistake && /^Đáp án đúng:/m.test(c.body || '')) {
+                c.isMistake = true;
+                const tsMatch = String(c.id || '').match(/^k_(\d+)$/);
+                c.timestamp = tsMatch ? parseInt(tsMatch[1], 10) : Date.now();
+                c.timeLabel = formatTsLabel(c.timestamp);
+                c.part = detectQuestionPart(c.track || 'toeic', c.category || '', { q: c.title });
+                const ansM = (c.body || '').match(/^Đáp án đúng:\s*(.+)$/m);
+                const expM = (c.body || '').match(/Giải thích:\s*([\s\S]+)$/);
+                c.correctText = ansM ? ansM[1].trim() : '';
+                c.explain = expM ? expM[1].trim() : '';
+                c.quizTitle = 'Phòng Luyện Tập';
+                changed = true;
+            }
+        });
+        if (changed) localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        localStorage.setItem('english_migrated_v18', '1');
+    }
+
+    function getTrackKnowledgeCards() {
+        return knowledgeCards.filter(c => (c.track || 'toeic') === activeTrack && !c.isMistake);
+    }
+
+    function getTrackMistakeCards() {
+        return knowledgeCards
+            .filter(c => (c.track || 'toeic') === activeTrack && c.isMistake)
+            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+    }
+
+    function switchVaultSubTab(sub) {
+        vaultSubTab = sub;
+        document.getElementById('vsub-knowledge-btn').classList.toggle('active', sub === 'knowledge');
+        document.getElementById('vsub-mistakes-btn').classList.toggle('active', sub === 'mistakes');
+        document.getElementById('vault-knowledge-panel').style.display = sub === 'knowledge' ? 'flex' : 'none';
+        document.getElementById('vault-mistakes-panel').style.display = sub === 'mistakes' ? 'flex' : 'none';
+        document.getElementById('vault-add-btn').style.display = sub === 'knowledge' ? 'inline-flex' : 'none';
+        document.getElementById('vault-fc-btn').textContent = sub === 'mistakes' ? '⚡ Ôn Flashcard câu sai' : '⚡ Ôn Flashcard';
+        renderVault();
+    }
+
+    function setMistakePartFilter(part) {
+        activeMistakePart = part;
+        const sel = document.getElementById('filter-mistake-part');
+        if (sel) sel.value = part;
+        renderVault();
+    }
+
+    function onMistakePartDropdownChange() {
+        activeMistakePart = document.getElementById('filter-mistake-part').value;
+        renderVault();
+    }
+
+    function updateMistakePart(cardId, newPart) {
+        const card = knowledgeCards.find(c => c.id === cardId);
+        if (!card) return;
+        card.part = newPart;
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        renderVault();
+    }
+
+    const _origPopulateVaultFilter = populateVaultFilter;
+    populateVaultFilter = function() {
+        _origPopulateVaultFilter();
+        activeMistakePart = 'ALL';
+        const mSel = document.getElementById('filter-mistake-part');
+        if (mSel) {
+            const parts = mistakePartsByTrack[activeTrack] || [];
+            mSel.innerHTML = `<option value="ALL">Tất cả các Part / Nhóm</option>` +
+                parts.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+        }
+    };
+
+    renderVault = function() {
+        const kCards = getTrackKnowledgeCards();
+        const mCards = getTrackMistakeCards();
+
+        document.getElementById('vault-k-count').textContent = kCards.length;
+        document.getElementById('vault-m-count').textContent = mCards.length;
+        document.getElementById('vault-count').textContent = kCards.length + mCards.length;
+
+        // 1. Render Knowledge Cards
+        const listEl = document.getElementById('knowledge-list');
+        const query = (document.getElementById('search-vault')?.value || '').toLowerCase();
+        const catFilter = document.getElementById('filter-category')?.value || 'ALL';
+        const filteredK = kCards.filter(card =>
+            (catFilter === 'ALL' || card.category === catFilter) &&
+            (card.title.toLowerCase().includes(query) || card.body.toLowerCase().includes(query))
+        );
+        if (filteredK.length === 0) {
+            listEl.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; padding:2.5rem 1.5rem; color:var(--ink-muted);">Chưa có thẻ kiến thức nào khớp bộ lọc.</div>`;
+        } else {
+            listEl.innerHTML = filteredK.map(card => `
+                <article class="k-card">
+                    <div class="k-meta">
+                        <span class="badge-soft ${card.track === 'speaking' ? 'speaking' : ''}">${escapeHtml(card.category)}</span>
+                        <div style="display:flex; gap:0.35rem;">
+                            ${shouldHideAudio(card) ? '' : `<button class="btn-ghost" onclick="speakCard('${card.id}')">🔊</button>`}
+                            <button class="btn-ghost" onclick="copyCard('${card.id}', this)">Copy</button>
+                            <button class="btn-ghost" onclick="deleteKnowledgeCard('${card.id}')">✕</button>
+                        </div>
+                    </div>
+                    <div class="k-title">${escapeHtml(card.title)}</div>
+                    <div class="k-body">${escapeHtml(card.body)}</div>
+                    <div class="k-foot"><span>${card.track === 'speaking' ? 'Showroom' : 'TOEIC'}</span><span>${card.date}</span></div>
+                </article>
+            `).join('');
+        }
+
+        // 2. Render Mistakes Stats + Sorted Timeline
+        const statsBar = document.getElementById('mistake-stats-bar');
+        const mListEl = document.getElementById('mistakes-list');
+        const mQuery = (document.getElementById('search-mistakes')?.value || '').toLowerCase();
+
+        if (mCards.length === 0) {
+            statsBar.innerHTML = `<span style="font-size:13px; color:var(--ink-muted);">Chưa có câu sai nào được lưu. Khi làm bài ở <strong>Phòng Luyện Tập</strong>, bấm <strong>"+ Lưu vào kho"</strong> ở câu sai để theo dõi tại đây.</span>`;
+            mListEl.innerHTML = '';
+            return;
+        }
+
+        const countsByPart = {};
+        mCards.forEach(c => {
+            const p = c.part || 'Khác';
+            countsByPart[p] = (countsByPart[p] || 0) + 1;
+        });
+        const sortedParts = Object.entries(countsByPart).sort((a, b) => b[1] - a[1]);
+
+        statsBar.innerHTML = `
+            <span style="font-size:12.5px; font-weight:700; color:var(--ink-muted); margin-right:0.25rem;">Hay sai nhất:</span>
+            <button class="filter-pill ${activeMistakePart === 'ALL' ? 'active' : ''}" onclick="setMistakePartFilter('ALL')">Tất cả (${mCards.length})</button>
+            ${sortedParts.map(([part, cnt]) => `
+                <button class="mistake-stat-pill ${activeMistakePart === part ? 'active' : ''}" onclick="setMistakePartFilter('${escapeHtml(part)}')">
+                    ${escapeHtml(part)}: ${cnt} lỗi
+                </button>
+            `).join('')}
+        `;
+
+        const filteredM = mCards.filter(card => {
+            const matchPart = activeMistakePart === 'ALL' || (card.part || 'Khác') === activeMistakePart;
+            const hay = `${card.title} ${card.body} ${card.quizTitle || ''} ${card.part || ''}`.toLowerCase();
+            return matchPart && hay.includes(mQuery);
+        });
+
+        if (filteredM.length === 0) {
+            mListEl.innerHTML = `<div class="card" style="text-align:center; padding:2rem; color:var(--ink-muted);">Không có câu sai nào khớp bộ lọc hiện tại.</div>`;
+            return;
+        }
+
+        const partOpts = mistakePartsByTrack[activeTrack] || ["Khác"];
+        mListEl.innerHTML = filteredM.map(card => {
+            const currentPart = card.part || partOpts[0];
+            const optionsList = partOpts.includes(currentPart) ? partOpts : [currentPart, ...partOpts];
+            return `
+                <article class="m-card">
+                    <div class="k-meta" style="flex-wrap:wrap;">
+                        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                            <select class="m-part-select" title="Đổi phân loại Part" onchange="updateMistakePart('${card.id}', this.value)">
+                                ${optionsList.map(p => `<option value="${escapeHtml(p)}" ${p === currentPart ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                            </select>
+                            <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-muted);">🕒 ${escapeHtml(card.timeLabel || card.date)}</span>
+                            ${card.quizTitle ? `<span style="font-size:12px; color:var(--ink-muted);">• ${escapeHtml(card.quizTitle)}</span>` : ''}
+                        </div>
+                        <div style="display:flex; gap:0.35rem;">
+                            <button class="btn-ghost" title="Nghe câu hỏi" onclick="speakCard('${card.id}')">🔊 Nghe</button>
+                            <button class="btn-ghost" title="Đánh dấu đã thuộc & xóa" onclick="deleteKnowledgeCard('${card.id}')">✓ Đã thuộc</button>
+                        </div>
+                    </div>
+                    <div class="k-title" style="font-family:var(--font-read); font-size:15.5px; line-height:1.55;">${escapeHtml(card.title)}</div>
+                    <div class="m-answer-box">
+                        ${card.userPicked ? `<div class="m-wrong-line">✕ Bạn đã chọn: ${escapeHtml(card.userPicked)}</div>` : ''}
+                        ${card.correctText ? `<div class="m-correct-line">✓ Đáp án đúng: ${escapeHtml(card.correctText)}</div>` : `<div style="white-space:pre-wrap;">${escapeHtml(card.body)}</div>`}
+                        ${card.explain ? `<div class="m-explain-line"><strong>Giải thích:</strong> ${escapeHtml(card.explain)}</div>` : ''}
+                    </div>
+                </article>
+            `;
+        }).join('');
+    };
+
+    saveQuestionToVault = function(quizId, qIdx, btn) {
+        const qObj = [...customQuizzes, ...defaultQuizzes].find(q => q.id === quizId);
+        if (!qObj) return;
+        const item = qObj.questions[qIdx];
+        const pickedIdx = userAnswers[qIdx];
+        const userPicked = (pickedIdx !== undefined && pickedIdx !== item.answer) ? item.options[pickedIdx] : '';
+        const correctText = item.options[item.answer] || '';
+        const nowTs = Date.now();
+        const part = detectQuestionPart(activeTrack, qObj.title, item);
+
+        knowledgeCards.unshift({
+            id: 'm_' + nowTs,
+            isMistake: true,
+            track: activeTrack,
+            part: part,
+            quizTitle: qObj.title,
+            timestamp: nowTs,
+            timeLabel: formatTsLabel(nowTs),
+            date: new Date(nowTs).toLocaleDateString('vi-VN'),
+            title: item.q,
+            category: part,
+            userPicked: userPicked,
+            correctText: correctText,
+            explain: item.explain || '',
+            body: `${userPicked ? 'Bạn đã chọn: ' + userPicked + '\n' : ''}Đáp án đúng: ${correctText}\n\nGiải thích: ${item.explain || ''}`
+        });
+        localStorage.setItem('english_vault_v8', JSON.stringify(knowledgeCards));
+        renderVault();
+        btn.textContent = '✓ Đã lưu vào Sổ câu sai';
+        btn.disabled = true;
+    };
+
+    speakCard = function(id) {
+        const card = knowledgeCards.find(c => c.id === id);
+        if (!card) return;
+        if (card.isMistake) {
+            speakText(card.title);
+        } else if (!shouldHideAudio(card)) {
+            speakText(extractEnglishForSpeech(card.body));
+        }
+    };
+
+    openFlashcardModal = function() {
+        fcDeck = vaultSubTab === 'mistakes' ? getTrackMistakeCards() : getTrackKnowledgeCards();
+        if (fcDeck.length === 0) return alert(vaultSubTab === 'mistakes' ? "Sổ câu sai đang trống!" : "Không gian hiện tại chưa có thẻ kiến thức nào!");
+        fcIndex = 0; fcRevealed = false;
+        document.getElementById('fc-modal-title').textContent = vaultSubTab === 'mistakes'
+            ? '⚡ Flashcard Sổ câu sai'
+            : (activeTrack === 'toeic' ? '⚡ Flashcard TOEIC' : '⚡ Flashcard Giao tiếp');
+        renderFlashcard();
+        document.getElementById('flashcard-modal').classList.add('open');
+    };
+
+    speakCurrentFlashcard = function() {
+        const c = fcDeck[fcIndex];
+        if (!c) return;
+        if (c.isMistake) speakText(c.title);
+        else if (!shouldHideAudio(c)) speakText(extractEnglishForSpeech(c.body));
+    };
+
+    copyNotebookPrompt = function(btn) {
+        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp trong sổ tay này, hãy trích xuất và tạo 10 câu hỏi trắc nghiệm (4 đáp án) kèm giải thích ngắn gọn bằng tiếng Việt và gắn đúng nhãn "part" (VD: "Part 2", "Part 5", "Part 6", "Part 7" hoặc tên tình huống giao tiếp). Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
+
+{
+  "title": "Tên ngắn gọn của bộ đề",
+  "questions": [
+    {
+      "part": "Part 5",
+      "q": "Nội dung câu hỏi tiếng Anh",
+      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+      "answer": 0,
+      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
+    }
+  ]
+}`;
+        navigator.clipboard.writeText(promptText);
+        const orig = btn.textContent; btn.textContent = '✓ Đã copy Prompt!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    };
+
+    const _origSaveImportedQuiz = saveImportedQuiz;
+    saveImportedQuiz = function() {
+        const track = document.getElementById('iq-track').value;
+        let raw = document.getElementById('iq-json').value.trim();
+        if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
+        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        try {
+            const parsed = JSON.parse(raw);
+            if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error();
+            const cleanQuestions = parsed.questions.map(item => ({
+                part: item.part ? String(item.part).trim() : '',
+                q: String(item.q || item.question || ''),
+                options: Array.isArray(item.options) ? item.options.map(String) : [],
+                answer: typeof item.answer === 'number' ? item.answer : 0,
+                explain: String(item.explain || item.rationale || '')
+            })).filter(item => item.q && item.options.length >= 2);
+            if (cleanQuestions.length === 0) throw new Error();
+
+            const newQuiz = {
+                id: 'cq_' + Date.now(), track,
+                title: parsed.title || `Đề NotebookLM (${new Date().toLocaleDateString('vi-VN')})`,
+                source: 'NotebookLM JSON', date: new Date().toLocaleDateString('vi-VN'),
+                questions: cleanQuestions
+            };
+            customQuizzes.unshift(newQuiz);
+            localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
+            closeImportQuizModal();
+            if (track !== activeTrack) switchTrack(track);
+            activeQuizId = newQuiz.id; userAnswers = {}; quizSubmitted = false;
+            jumpToQuizRoom(); renderQuizRoom();
+        } catch (err) {
+            alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
+        }
+    };    // === V19: 3-SECTION VAULT + INLINE FLASHCARD + 20-QUESTION QUIZ FLOW ===
+    let inlineFcSource = 'knowledge';
+    let inlineFcIndex = 0;
+    let inlineFcRevealed = false;
+
+    switchVaultSubTab = function(sub) {
+        vaultSubTab = sub;
+        document.getElementById('vsub-knowledge-btn').className = 'v3-tab' + (sub === 'knowledge' ? ' active-k' : '');
+        document.getElementById('vsub-mistakes-btn').className = 'v3-tab' + (sub === 'mistakes' ? ' active-m' : '');
+        document.getElementById('vsub-flashcard-btn').className = 'v3-tab' + (sub === 'flashcard' ? ' active-f' : '');
+
+        document.getElementById('vault-knowledge-panel').style.display = sub === 'knowledge' ? 'flex' : 'none';
+        document.getElementById('vault-mistakes-panel').style.display = sub === 'mistakes' ? 'flex' : 'none';
+        document.getElementById('vault-flashcard-panel').style.display = sub === 'flashcard' ? 'flex' : 'none';
+        renderVault();
+    };
+
+    function setInlineFcSource(src) {
+        inlineFcSource = src;
+        inlineFcIndex = 0;
+        inlineFcRevealed = false;
+        document.getElementById('ifc-src-k').classList.toggle('active', src === 'knowledge');
+        document.getElementById('ifc-src-m').classList.toggle('active', src === 'mistakes');
+        renderInlineFlashcard();
+    }
+
+    function getInlineFcDeck() {
+        return inlineFcSource === 'mistakes' ? getTrackMistakeCards() : getTrackKnowledgeCards();
+    }
+
+    function renderInlineFlashcard() {
+        const stage = document.getElementById('inline-fc-stage');
+        const counter = document.getElementById('ifc-counter');
+        if (!stage) return;
+
+        const deck = getInlineFcDeck();
+        if (deck.length === 0) {
+            counter.textContent = '0 / 0';
+            stage.innerHTML = `<div style="text-align:center; padding:2.5rem 1rem; color:var(--ink-muted);">Chưa có thẻ nào trong <strong>${inlineFcSource === 'mistakes' ? 'Bộ Câu sai' : 'Bộ Kiến thức'}</strong> để ôn Flashcard.</div>`;
+            return;
+        }
+
+        if (inlineFcIndex >= deck.length) inlineFcIndex = 0;
+        const card = deck[inlineFcIndex];
+        counter.textContent = `${inlineFcIndex + 1} / ${deck.length}`;
+        const canSpeak = card.isMistake || !shouldHideAudio(card);
+
+        const bodyContent = card.isMistake
+            ? `${card.userPicked ? '✕ Bạn đã chọn: ' + card.userPicked + '\n' : ''}✓ Đáp án đúng: ${card.correctText || ''}${card.explain ? '\n\nGiải thích: ' + card.explain : ''}`
+            : card.body;
+
+        stage.innerHTML = `
+            <div class="inline-fc-card ${inlineFcRevealed ? 'revealed' : ''}" onclick="flipInlineFc()">
+                <div class="fc-hint">${inlineFcRevealed ? 'Mặt sau • ' + escapeHtml(card.part || card.category || '') + ' (Bấm để ẩn)' : 'Mặt trước • ' + escapeHtml(card.part || card.category || '') + ' (Bấm vào thẻ để lật)'}</div>
+                ${inlineFcRevealed
+                    ? `<div class="fc-back">${escapeHtml(bodyContent)}</div>`
+                    : `<div class="fc-front">${escapeHtml(card.title)}</div>`
+                }
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="btn-soft" onclick="prevInlineFc()">← Thẻ trước</button>
+                    <button class="btn-primary" onclick="flipInlineFc()">${inlineFcRevealed ? 'Ẩn đáp án' : 'Lật xem đáp án'}</button>
+                    <button class="btn-soft" onclick="nextInlineFc()">Thẻ sau →</button>
+                </div>
+                ${canSpeak ? `<button class="btn-sage" onclick="speakInlineFc()">🔊 Nghe phát âm</button>` : ''}
+            </div>
+        `;
+    }
+
+    function flipInlineFc() { inlineFcRevealed = !inlineFcRevealed; renderInlineFlashcard(); }
+    function nextInlineFc() { const d = getInlineFcDeck(); if (!d.length) return; inlineFcIndex = (inlineFcIndex + 1) % d.length; inlineFcRevealed = false; renderInlineFlashcard(); }
+    function prevInlineFc() { const d = getInlineFcDeck(); if (!d.length) return; inlineFcIndex = (inlineFcIndex - 1 + d.length) % d.length; inlineFcRevealed = false; renderInlineFlashcard(); }
+    function speakInlineFc() {
+        const d = getInlineFcDeck();
+        const c = d[inlineFcIndex];
+        if (!c) return;
+        if (c.isMistake) speakText(c.title);
+        else if (!shouldHideAudio(c)) speakText(extractEnglishForSpeech(c.body));
+    }
+
+    const _v18RenderVault = renderVault;
+    renderVault = function() {
+        _v18RenderVault();
+        const totalFc = getTrackKnowledgeCards().length + getTrackMistakeCards().length;
+        const fcBadge = document.getElementById('vault-fc-count');
+        if (fcBadge) fcBadge.textContent = totalFc;
+        renderInlineFlashcard();
+    };
+
+    copyNotebookPrompt = function(btn) {
+        const isSpeaking = activeTrack === 'speaking';
+        const scopeDesc = isSpeaking
+            ? '20 câu hỏi trắc nghiệm tình huống giao tiếp thương mại & chăm sóc khách hàng tại showroom (4 đáp án)'
+            : '20 câu hỏi trắc nghiệm luyện thi TOEIC mới không trùng lặp (4 đáp án, chia đều các dạng ngữ pháp/từ vựng/bẫy)';
+        const partHint = isSpeaking
+            ? '"Chào đón & Small Talk", "Tư vấn & Thông số xe", "Báo giá & Đặt lịch", "Email & Khiếu nại"'
+            : '"Part 2", "Part 5", "Part 6", "Part 7"';
+
+        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp, hãy tạo ${scopeDesc} kèm giải thích ngắn gọn bằng tiếng Việt và gắn đúng nhãn "part" (${partHint}). Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
+
+{
+  "title": "${isSpeaking ? 'Đề Showroom 20 câu - Số ...' : 'Đề TOEIC 20 câu - Số ...'}",
+  "questions": [
+    {
+      "part": "${isSpeaking ? 'Tư vấn & Thông số xe' : 'Part 5'}",
+      "q": "Nội dung câu hỏi tiếng Anh",
+      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+      "answer": 0,
+      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
+    }
+  ]
+}`;
+        navigator.clipboard.writeText(promptText);
+        const orig = btn.textContent;
+        btn.textContent = '✓ Đã copy Prompt 20 câu!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    };    // === V20: ANTI-DUPLICATE PROMPT + JSON DEDUP + BOTTOM RESULT BOX ===
+    function normalizeQuestionKey(text) {
+        return String(text || '')
+            .toLowerCase()
+            .replace(/_{2,}/g, ' ')
+            .replace(/[^a-z0-9\u00C0-\u024F\u1E00-\u1EFF\s]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function getExistingTrackQuestions(track) {
+        return [...customQuizzes, ...defaultQuizzes]
+            .filter(q => (q.track || 'toeic') === track)
+            .flatMap(q => (q.questions || []).map(item => String(item.q || '').trim()))
+            .filter(Boolean);
+    }
+
+    copyNotebookPrompt = function(btn) {
+        const isSpeaking = activeTrack === 'speaking';
+        const scopeDesc = isSpeaking
+            ? '20 câu hỏi trắc nghiệm tình huống giao tiếp thương mại & chăm sóc khách hàng tại showroom (4 đáp án)'
+            : '20 câu hỏi trắc nghiệm luyện thi TOEIC mới hoàn toàn (4 đáp án, chia đều các dạng ngữ pháp/từ vựng/bẫy)';
+        const partHint = isSpeaking
+            ? '"Chào đón & Small Talk", "Tư vấn & Thông số xe", "Báo giá & Đặt lịch", "Email & Khiếu nại"'
+            : '"Part 2", "Part 5", "Part 6", "Part 7"';
+
+        const existingList = getExistingTrackQuestions(activeTrack).slice(0, 60);
+        const avoidBlock = existingList.length
+            ? `\n\nDANH SÁCH ${existingList.length} CÂU HỎI ĐÃ CÓ TRONG APP (TUYỆT ĐỐI KHÔNG LẶP LẠI CÂU HỎI, ĐÁP ÁN HOẶC NGỮ CẢNH TƯƠNG TỰ):\n` +
+              existingList.map((q, i) => `${i + 1}. ${q.slice(0, 140)}`).join('\n')
+            : '';
+
+        const promptText = `Dựa trên toàn bộ nguồn tài liệu/đề thi tôi đã nạp, hãy tạo ${scopeDesc} kèm giải thích ngắn gọn bằng tiếng Việt và gắn đúng nhãn "part" (${partHint}). Trả về DUY NHẤT một khối mã JSON hợp lệ theo đúng cấu trúc sau (không thêm văn bản thừa, trong đó "answer" là vị trí đáp án đúng từ 0 đến 3):
+
+{
+  "title": "${isSpeaking ? 'Đề Showroom 20 câu - Số ...' : 'Đề TOEIC 20 câu - Số ...'}",
+  "questions": [
+    {
+      "part": "${isSpeaking ? 'Tư vấn & Thông số xe' : 'Part 5'}",
+      "q": "Nội dung câu hỏi tiếng Anh",
+      "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
+      "answer": 0,
+      "explain": "Giải thích ngắn gọn bằng tiếng Việt vì sao chọn đáp án này"
+    }
+  ]
+}${avoidBlock}`;
+
+        navigator.clipboard.writeText(promptText);
+        const orig = btn.textContent;
+        btn.textContent = '✓ Đã copy Prompt (chống trùng)!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+    };
+
+    saveImportedQuiz = function() {
+        const track = document.getElementById('iq-track').value;
+        let raw = document.getElementById('iq-json').value.trim();
+        if (!raw) return alert('Vui lòng dán đoạn mã JSON vào ô!');
+        raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+
+        try {
+            const parsed = JSON.parse(raw);
+            if (!parsed.questions || !Array.isArray(parsed.questions) || parsed.questions.length === 0) throw new Error();
+            const cleanQuestions = parsed.questions.map(item => ({
+                part: item.part ? String(item.part).trim() : '',
+                q: String(item.q || item.question || '').trim(),
+                options: Array.isArray(item.options) ? item.options.map(String) : [],
+                answer: typeof item.answer === 'number' ? item.answer : 0,
+                explain: String(item.explain || item.rationale || '').trim()
+            })).filter(item => item.q && item.options.length >= 2);
+
+            if (cleanQuestions.length === 0) throw new Error();
+
+            const existingKeys = new Set(getExistingTrackQuestions(track).map(normalizeQuestionKey));
+            const uniqueQuestions = [];
+            let duplicateCount = 0;
+
+            cleanQuestions.forEach(item => {
+                const key = normalizeQuestionKey(item.q);
+                if (existingKeys.has(key)) {
+                    duplicateCount++;
+                } else {
+                    existingKeys.add(key);
+                    uniqueQuestions.push(item);
+                }
+            });
+
+            if (uniqueQuestions.length === 0) {
+                return alert('Toàn bộ câu hỏi trong mã JSON này đều bị trùng với các đề đã có! Hãy yêu cầu NotebookLM tạo bộ câu hỏi mới.');
+            }
+
+            const newQuiz = {
+                id: 'cq_' + Date.now(), track,
+                title: parsed.title || `Đề NotebookLM (${new Date().toLocaleDateString('vi-VN')})`,
+                source: 'NotebookLM JSON', date: new Date().toLocaleDateString('vi-VN'),
+                questions: uniqueQuestions
+            };
+
+            customQuizzes.unshift(newQuiz);
+            localStorage.setItem('english_quizzes_v9', JSON.stringify(customQuizzes));
+            closeImportQuizModal();
+            if (track !== activeTrack) switchTrack(track);
+            activeQuizId = newQuiz.id; userAnswers = {}; quizSubmitted = false;
+            jumpToQuizRoom(); renderQuizRoom();
+
+            if (duplicateCount > 0) {
+                alert(`Đã nạp ${uniqueQuestions.length} câu mới (tự động lọc bỏ ${duplicateCount} câu bị trùng lặp).`);
+            }
+        } catch (err) {
+            alert('Mã JSON chưa đúng định dạng! Hãy kiểm tra lại xem đã copy đủ dấu { và } chưa.');
+        }
+    };
+
+    submitQuiz = function() {
+        const currentQuiz = getTrackQuizzes().find(q => q.id === activeQuizId);
+        if (!currentQuiz) return;
+        if (Object.keys(userAnswers).length < currentQuiz.questions.length) {
+            if (!confirm(`Bạn mới chọn ${Object.keys(userAnswers).length}/${currentQuiz.questions.length} câu. Vẫn nộp bài ngay?`)) return;
+        }
+        const correct = currentQuiz.questions.filter((item, idx) => userAnswers[idx] === item.answer).length;
+        const total = currentQuiz.questions.length;
+        quizScores[currentQuiz.id] = { correct, total, pct: total ? Math.round((correct / total) * 100) : 0, answers: { ...userAnswers } };
+        localStorage.setItem('english_quiz_scores_v1', JSON.stringify(quizScores));
+        quizSubmitted = true; recordStudyActivity(); renderQuizRoom();
+        const resBox = document.getElementById('quiz-result-box');
+        if (resBox) resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+
+
+
+
+
+
+    // === CLOUD REAL-TIME SYNC (Firebase Realtime Database) ===
+    // Dán thông số từ Firebase Console -> Project settings -> Your apps (Web)
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyBfpSjSkPlUmOSNcCBRDBC3PoABIz3URYI",
+        authDomain: "tuan-english.firebaseapp.com",
+        databaseURL: "https://tuan-english-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "tuan-english"
+    };
+
+    const SYNC_KEYS = [
+        'english_roadmap_v8', 'english_custom_tasks_v8', 'english_vault_v8',
+        'english_quizzes_v9', 'english_quiz_scores_v1', 'english_custom_mocks_v1',
+        'english_mock_visits_v1', 'english_score_logs_v1', 'english_streak_v1',
+        'english_pomo_count_v1', 'english_notes_toeic_v8', 'english_notes_speaking_v8'
+    ];
+    const syncClientId = Math.random().toString(36).slice(2);
+    let syncRef = null, syncTimer = null, applyingRemote = false, syncUser = null;
+
+    const _origSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key, val) {
+        _origSetItem.call(this, key, val);
+        if (this === localStorage && !applyingRemote && syncRef && SYNC_KEYS.includes(key)) scheduleCloudPush();
+    };
+
+    function setSyncBadge(text) {
+        const btn = document.getElementById('sync-btn');
+        if (btn) btn.textContent = text;
+    }
+
+    function parseLocalJson(key, fallback) {
+        try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    }
+
+    function collectSyncData() {
+        const data = {};
+        SYNC_KEYS.forEach(k => { const v = localStorage.getItem(k); if (v !== null) data[k] = v; });
+        return data;
+    }
+
+    // shortcut: last-write-wins whole state snapshot, upgrade to per-key merge if editing simultaneously on both devices within 1s
+    function scheduleCloudPush(immediate) {
+        if (!syncRef) return;
+        clearTimeout(syncTimer);
+        setSyncBadge('☁️ Đang lưu...');
+        const push = () => syncRef.set({ updatedAt: Date.now(), clientId: syncClientId, data: collectSyncData() })
+            .then(() => setSyncBadge('☁️ Đã đồng bộ'))
+            .catch(() => setSyncBadge('☁️ Lỗi đồng bộ'));
+        if (immediate) push(); else syncTimer = setTimeout(push, 400);
+    }
+
+    function applySyncData(data) {
+        if (!data || typeof data !== 'object') return;
+        applyingRemote = true;
+        try {
+            SYNC_KEYS.forEach(k => { if (typeof data[k] === 'string') _origSetItem.call(localStorage, k, data[k]); });
+            savedState = parseLocalJson('english_roadmap_v8', {});
+            customTasks = parseLocalJson('english_custom_tasks_v8', { toeic: [[], [], [], []], speaking: [[], [], [], []] });
+            knowledgeCards = parseLocalJson('english_vault_v8', defaultKnowledge);
+            customQuizzes = parseLocalJson('english_quizzes_v9', []);
+            quizScores = parseLocalJson('english_quiz_scores_v1', {});
+            customMocks = parseLocalJson('english_custom_mocks_v1', []);
+            mockVisits = parseLocalJson('english_mock_visits_v1', {});
+            scoreLogs = parseLocalJson('english_score_logs_v1', []);
+            streakData = parseLocalJson('english_streak_v1', { count: 0, lastDate: null });
+            pomoSessions = parseInt(localStorage.getItem('english_pomo_count_v1')) || 0;
+            document.getElementById('stat-pomo').textContent = pomoSessions;
+            if (quizSubmitted || Object.keys(userAnswers).length === 0) activeQuizId = null;
+            switchTrack(activeTrack); renderMocks(); renderScores(); renderStreak();
+        } finally { applyingRemote = false; }
+    }
+
+    function updateSyncModalUI(extraMsg) {
+        const msg = document.getElementById('sync-status-msg');
+        const configured = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
+        const loggedIn = Boolean(syncUser);
+        document.getElementById('sync-login-form').style.display = configured && !loggedIn ? 'block' : 'none';
+        document.getElementById('sync-login-btn').style.display = configured && !loggedIn ? 'inline-flex' : 'none';
+        document.getElementById('sync-logout-btn').style.display = loggedIn ? 'inline-flex' : 'none';
+        document.getElementById('sync-push-btn').style.display = loggedIn ? 'inline-flex' : 'none';
+        if (extraMsg) { msg.textContent = extraMsg; return; }
+        if (!configured) msg.textContent = 'Chưa dán FIREBASE_CONFIG trong index.html (apiKey, authDomain, databaseURL, projectId). App vẫn đang lưu cục bộ bình thường.';
+        else if (loggedIn) msg.textContent = `Đang đồng bộ real-time với tài khoản: ${syncUser.email}`;
+        else msg.textContent = 'Đăng nhập cùng 1 tài khoản trên Mac và iPad để tự động đồng bộ điểm, tiến độ và kho kiến thức theo thời gian thực.';
+    }
+
+    function openSyncModal() { updateSyncModalUI(); document.getElementById('sync-modal').classList.add('open'); }
+    function closeSyncModal() { document.getElementById('sync-modal').classList.remove('open'); }
+
+    function cloudSignIn() {
+        if (typeof firebase === 'undefined') return updateSyncModalUI('Không tải được Firebase (kiểm tra kết nối mạng).');
+        const email = document.getElementById('sync-email').value.trim();
+        const pass = document.getElementById('sync-pass').value;
+        if (!email || !pass) return updateSyncModalUI('Vui lòng nhập đủ email và mật khẩu.');
+        firebase.auth().signInWithEmailAndPassword(email, pass)
+            .then(() => { document.getElementById('sync-pass').value = ''; closeSyncModal(); })
+            .catch(err => updateSyncModalUI('Đăng nhập thất bại: ' + (err.message || err.code)));
+    }
+
+    function cloudSignOut() {
+        if (typeof firebase !== 'undefined') firebase.auth().signOut().then(() => updateSyncModalUI());
+    }
+
+    function initCloudSync() {
+        if (typeof firebase === 'undefined' || !FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.databaseURL) return;
+        if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+        firebase.auth().onAuthStateChanged(user => {
+            syncUser = user;
+            if (syncRef) { syncRef.off(); syncRef = null; }
+            if (!user) { setSyncBadge('☁️ Đồng bộ'); updateSyncModalUI(); return; }
+            syncRef = firebase.database().ref('users/' + user.uid + '/state');
+            syncRef.on('value', snap => {
+                const remote = snap.val();
+                if (!remote || !remote.data) { scheduleCloudPush(true); return; }
+                if (remote.clientId !== syncClientId) applySyncData(remote.data);
+                setSyncBadge('☁️ Đã đồng bộ');
+            }, () => setSyncBadge('☁️ Lỗi đồng bộ'));
+            updateSyncModalUI();
+        });
+    }
+    window.addEventListener('DOMContentLoaded', initCloudSync);
+
+    // Init
+    switchTrack(activeTrack);
+    renderTenses();
+    renderMocks();
+    renderScores();
+    renderStreak();
+    updateTimerUI();
+</script>
+
+</body>
+</html>
